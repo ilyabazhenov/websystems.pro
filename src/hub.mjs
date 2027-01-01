@@ -1,4 +1,6 @@
 // Общая страница и страница ошибки. Тексты по языкам рядом: t({ ru, en }).
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { APPS, CALL, GROUPS, ORDER } from './apps.mjs';
 import { scenes } from './scenes.mjs';
 
@@ -126,7 +128,10 @@ export function hub(lang) {
     ? `${TOTAL} программ: календарь встреч, микрофон без шума, расшифровка звонков, ИИ-помощники, резервные копии. Вычеркните, что мешает, и увидите решение.`
     : `${TOTAL} apps: meeting calendar, noise-free microphone, call transcripts, AI assistants, server backups. Cross out what bugs you and see the fix.`;
   const page = ADDRESS[lang];
-  const ogImage = `${ORIGIN}/assets/${lang === 'ru' ? 'og.png' : 'og-en.png'}`;
+  // версия из содержимого: мессенджеры помнят картинку по адресу и без неё показывают старую
+  const ogFile = lang === 'ru' ? 'og.png' : 'og-en.png';
+  const ogVersion = createHash('sha256').update(readFileSync(new URL(`../assets/${ogFile}`, import.meta.url))).digest('hex').slice(0, 8);
+  const ogImage = `${ORIGIN}/assets/${ogFile}?v=${ogVersion}`;
   const ogTitle = lang === 'ru' ? 'Вычеркните, что мешает' : 'Cross out what bugs you';
   const og = [['og:title', ogTitle], ['og:description', description], ['og:type', 'website'], ['og:url', page], ['og:site_name', 'websystems.pro'], ['og:locale', lang === 'ru' ? 'ru_RU' : 'en_US'], ['og:locale:alternate', lang === 'ru' ? 'en_US' : 'ru_RU'], ['og:image', ogImage], ['og:image:width', '1200'], ['og:image:height', '630'], ['og:image:alt', ogTitle]];
   const extra = `${alternates.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${h}">`).join('\n')}\n${og.map(([p, c]) => `<meta property="${p}" content="${esc(c)}">`).join('\n')}\n<meta name="twitter:card" content="summary_large_image">\n`;
