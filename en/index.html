@@ -24,9 +24,7 @@
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 (function (r) {
   r.classList.add('js');
@@ -309,9 +307,9 @@
         <div class="ch-time">09:48</div>
         <div class="ch-app">
           <img src="../assets/icons/owawidget.webp" alt="" width="52" height="52">
-          <div><b>OWA Widget</b><span>macOS 13+ · MCP · free · open source</span></div>
+          <div><h2 class="ch-name">OWA Widget</h2><span>macOS 13+ · MCP · free · open source</span></div>
         </div>
-        <h2>Meeting in 12&nbsp;minutes. The link is already here.</h2>
+        <p class="ch-title">Meeting in 12&nbsp;minutes. The link is already here.</p>
         <p class="story">A calendar in the menu bar: meetings from Exchange, Google and iCloud on one timeline. The app finds the Teams, Zoom, Webex, Google Meet or KTalk link on its own, and a Join button appears half an hour before the start. Over MCP, your AI assistant sees the calendar too: it finds colleagues and free time, and creates a meeting only after you confirm it in the app.</p>
         <div class="ch-links">
           <a class="go" href="https://ilyabazhenov.github.io/mac-owa-widget/" target="_blank">Project site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
@@ -347,9 +345,9 @@
         <div class="ch-time">10:47</div>
         <div class="ch-app">
           <img src="../assets/icons/voicegrep.webp" alt="" width="52" height="52">
-          <div><b>VoiceGrep</b><span>macOS 14.4+ · v1.9 · MCP · 100% local</span></div>
+          <div><h2 class="ch-name">VoiceGrep</h2><span>macOS 14.4+ · v1.9 · MCP · 100% local</span></div>
         </div>
-        <h2>Call transcripts, right on your Mac.</h2>
+        <p class="ch-title">Call transcripts, right on your Mac.</p>
         <p class="story">Records two tracks: your microphone and the call audio. After the call, it transcribes the recording on-device and labels who said what. It recognizes people by voice — you only need to name each one once. Nothing is sent to the cloud. Turn on MCP, and Claude Code, Codex and Cursor can search your meeting archive.</p>
         <div class="ch-links">
           <a class="go" href="https://voicegrep.com/en/" target="_blank">Project site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
@@ -379,9 +377,9 @@
         <div class="ch-time">11:30</div>
         <div class="ch-app">
           <img src="../assets/icons/impagent.webp" alt="" width="52" height="52">
-          <div><b>ImpAgent</b><span>macOS &amp; Windows · MCP · your own model</span></div>
+          <div><h2 class="ch-name">ImpAgent</h2><span>macOS &amp; Windows · MCP · your own model</span></div>
         </div>
-        <h2>Jira, Jenkins and Bitbucket in one window with an agent.</h2>
+        <p class="ch-title">Jira, Jenkins and Bitbucket in one window with an agent.</p>
         <p class="story">A chat with the model, files, shell and git, with Jira, Confluence, Bitbucket, Jenkins, TestOps and Kubernetes right alongside. The agent gathers the task context itself and proposes changes one at a time, each with a diff and a confirmation. Over MCP, the same tools work in Cursor, Claude Code and Codex.</p>
         <div class="ch-links">
           <a class="go" href="https://ilyabazhenov.github.io/imp-agent-crossplatform-releases/" target="_blank" hreflang="ru">Project site <small>RU</small> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
@@ -415,9 +413,9 @@
         <div class="ch-time">13:10</div>
         <div class="ch-app">
           <img src="../assets/icons/walkship.webp" alt="" width="52" height="52">
-          <div><b>Walkship</b><span>beta · Mac + phone · EN / RU</span></div>
+          <div><h2 class="ch-name">Walkship</h2><span>beta · Mac + phone · EN / RU</span></div>
         </div>
-        <h2>Go for a walk, come back to a&nbsp;finished PR.</h2>
+        <p class="ch-title">Go for a walk, come back to a&nbsp;finished PR.</p>
         <p class="story">A voice partner for your projects: talk a feature through on a walk, and Walkship knows the code, the git history and your past conversations. Say “wrap it up” and the conversation becomes a spec with acceptance criteria; Claude Code or Codex builds it on your Mac, and you get a push on your phone.</p>
         <div class="ch-links">
           <a class="go" href="https://walkship.app/" target="_blank">Project site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
@@ -453,9 +451,9 @@
         <div class="ch-time">15:20</div>
         <div class="ch-app">
           <img src="../assets/icons/hopkey.webp" alt="" width="52" height="52">
-          <div><b>Hopkey</b><span>macOS 13+ · v1.7 · free · open source</span></div>
+          <div><h2 class="ch-name">Hopkey</h2><span>macOS 13+ · v1.7 · free · open source</span></div>
         </div>
-        <h2>Double-tap ⌘. The small stuff, at&nbsp;hand.</h2>
+        <p class="ch-title">Double-tap ⌘. The small stuff, at&nbsp;hand.</p>
         <p class="story">A palette in the menu bar: double-tap the right ⌘ and press one letter. An issue number from chat opens as a link, whether it’s Jira, GitHub, GitLab or your own pattern. A meeting link or a canned reply goes in with a digit, and the mic mutes system-wide before a call. Everything stays local, with no account, and it works in any keyboard layout.</p>
         <div class="ch-links">
           <a class="go" href="https://ilyabazhenov.github.io/Hopkey/en/" target="_blank">Project site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
@@ -486,9 +484,9 @@
         <div class="ch-time">17:20</div>
         <div class="ch-app">
           <img src="../assets/icons/seatkey.webp" alt="" width="52" height="52">
-          <div><b>Seatkey</b><span>macOS · Apple Silicon · OpenAI / Anthropic API</span></div>
+          <div><h2 class="ch-name">Seatkey</h2><span>macOS · Apple Silicon · OpenAI / Anthropic API</span></div>
         </div>
-        <h2>Your Claude Code subscription instead of an API key.</h2>
+        <p class="ch-title">Your Claude Code subscription instead of an API key.</p>
         <p class="story">Obsidian, Raycast, Open WebUI and your own scripts ask for an OpenAI API key. Seatkey serves a compatible endpoint on 127.0.0.1 and answers through Claude Code, Codex or Cursor — on the subscription you already have. No separate key, no second bill.</p>
         <div class="ch-links">
           <a class="go" href="https://seatkey.dev/" target="_blank" hreflang="ru">Project site <small>RU</small> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
@@ -534,9 +532,9 @@
         <div class="ch-time">19:30</div>
         <div class="ch-app">
           <img src="../assets/icons/copyhome.webp" alt="" width="52" height="52">
-          <div><b>CopyHome</b><span>macOS 13+ · SSH · MySQL and folders</span></div>
+          <div><h2 class="ch-name">CopyHome</h2><span>macOS 13+ · SSH · MySQL and folders</span></div>
         </div>
-        <h2>Servers fail. Your copy is already&nbsp;home.</h2>
+        <p class="ch-title">Servers fail. Your copy is already&nbsp;home.</p>
         <p class="story">Backups of websites and MySQL databases to your Mac. On a schedule, CopyHome connects over SSH, dumps databases and archives folders, downloads and verifies every file, and can put a copy in Yandex Disk. Nothing to install on the server.</p>
         <div class="ch-links">
           <a class="go" href="https://copyhome.app/en/" target="_blank">Project site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
@@ -573,9 +571,9 @@
         <div class="ch-time">20:30</div>
         <div class="ch-app">
           <img src="../assets/icons/sash.webp" alt="" width="52" height="52">
-          <div><b>Sash</b><span>Android 10+ · v1.3 · free · open source</span></div>
+          <div><h2 class="ch-name">Sash</h2><span>Android 10+ · v1.3 · free · open source</span></div>
         </div>
-        <h2>The Mac is in&nbsp;the other room. Its windows are in&nbsp;your&nbsp;hand.</h2>
+        <p class="ch-title">The Mac is in&nbsp;the other room. Its windows are in&nbsp;your&nbsp;hand.</p>
         <p class="story">Your Mac’s windows and its whole desktop on an Android phone or tablet. A tap is a click, the lower half of the screen is a trackpad, ⌘ and shift latch for shortcuts, and the clipboard works both ways. Over Wi‑Fi at home, through Tailscale when you’re out. The Mac runs the free Sill app, unchanged; Sash is an unofficial client for it.</p>
         <div class="ch-links">
           <a class="go" href="https://usesash.app/#en" target="_blank">Project site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
@@ -615,9 +613,9 @@
         <div class="ch-time">21:30</div>
         <div class="ch-app">
           <img src="../assets/icons/routekeeper.webp" alt="" width="52" height="52">
-          <div><b>Routekeeper</b><span>public beta · macOS 14+ · notarized</span></div>
+          <div><h2 class="ch-name">Routekeeper</h2><span>public beta · macOS 14+ · notarized</span></div>
         </div>
-        <h2>Every app gets its own route.</h2>
+        <p class="ch-title">Every app gets its own route.</p>
         <p class="story">Each app gets its own rule: through the proxy, direct, blocked, or ask first. Say, the messenger goes through the proxy, the bank goes direct, and an unknown program is blocked. Anything that slipped past the proxy shows up separately.</p>
         <div class="ch-links">
           <a class="go" href="https://getroutekeeper.app/en/" target="_blank">Project site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
@@ -729,5 +727,6 @@
 </footer>
 
 <script src="../assets/site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "255b5210902646ffb4c23b1423dbd870"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
