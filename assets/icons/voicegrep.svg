@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- App icon: a wave that ends in the lamp. One of the owner's family of apps: the plate and the lamp are
+       shared, the mark's color is VoiceGrep's own (docs/ICON.md). The Mac's files are made
+       from it by tools/appIcon.sh; Windows has drawings of its own (tools/winIcon.mjs), and so have the small marks
+       in the window: AppIcon-16.svg, -24.svg, -32.svg. -->
+  <defs>
+    <!-- The macOS 26 outline, 824 × 824: any other shape is squeezed or cut by the system. -->
+    <path id="plate" d="M345 100H679C840.7 100 924 183.3 924 345V679C924 840.7 840.7 924 679 924H345C183.3 924 100 840.7 100 679V345C100 183.3 183.3 100 345 100Z"/>
+    <linearGradient id="graphite" x1="0" y1="100" x2="0" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2F3339"/>
+      <stop offset="1" stop-color="#101114"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.28" cy="0.1" r="0.95">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" y1="224" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6BE3D2"/>
+      <stop offset="1" stop-color="#1FA897"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.36" cy="0.3" r="0.78">
+      <stop offset="0" stop-color="#FFE0A0"/>
+      <stop offset="0.5" stop-color="#F3AA3C"/>
+      <stop offset="1" stop-color="#C4741A"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#F3AA3C" stop-opacity="0.40"/>
+      <stop offset="1" stop-color="#F3AA3C" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="plateShadow" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000000" flood-opacity="0.30"/>
+    </filter>
+    <filter id="waveShadow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.40"/>
+    </filter>
+  </defs>
+
+  <use href="#plate" fill="url(#graphite)" filter="url(#plateShadow)"/>
+  <use href="#plate" fill="url(#sheen)"/>
+  <!-- A barely visible edge for the window. Not brighter: macOS draws a rim of its own. -->
+  <use href="#plate" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="5"/>
+
+  <!-- 620 × 560, 68% of the plate's height; bars 96, one gap of 32 everywhere, the lamp's included. -->
+  <g fill="url(#wave)" filter="url(#waveShadow)">
+    <rect x="202" y="408" width="96" height="208" rx="48"/>
+    <rect x="330" y="304" width="96" height="416" rx="48"/>
+    <rect x="458" y="232" width="96" height="560" rx="48"/>
+    <rect x="586" y="360" width="96" height="304" rx="48"/>
+  </g>
+  <circle cx="768" cy="512" r="136" fill="url(#halo)"/>
+  <circle cx="768" cy="512" r="54" fill="url(#lamp)"/>
+</svg>

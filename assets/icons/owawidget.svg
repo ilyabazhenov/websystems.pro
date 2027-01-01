@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Значок приложения. Плитка общая с Лоцманом, VoiceGrep и ImpAgent. Контур 824 × 824 — по сетке macOS 26: другой система ужмёт или обрежет. Собирает scripts/app-icon.mjs. -->
+  <defs>
+    <path id="shape" d="M345 100H679C840.7 100 924 183.3 924 345V679C924 840.7 840.7 924 679 924H345C183.3 924 100 840.7 100 679V345C100 183.3 183.3 100 345 100Z"/>
+    <linearGradient id="graphite" x2="0" y2="1"><stop stop-color="#2f3339"/><stop offset="1" stop-color="#101114"/></linearGradient>
+    <radialGradient id="sheen" cx=".28" cy=".1" r=".95"><stop stop-color="#fff" stop-opacity=".11"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sheet" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dde1ea"/></linearGradient>
+    <linearGradient id="meeting" x2="0" y2="1"><stop stop-color="#ffc25c"/><stop offset="1" stop-color="#ec9223"/></linearGradient>
+    <linearGradient id="letter" x2="0" y1="540" y2="808" gradientUnits="userSpaceOnUse"><stop stop-color="#6a95ff"/><stop offset="1" stop-color="#2350dd"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".4"/></filter>
+  </defs>
+  <use href="#shape" fill="url(#graphite)"/>
+  <use href="#shape" fill="url(#sheen)"/>
+  <!-- Едва заметный край для Windows и окна. Ярче и цветным не делать: macOS рисует свой кант, вместе выходит обводка. -->
+  <use href="#shape" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="5"/>
+  <!-- Календарь -->
+  <rect x="296" y="258" width="432" height="430" rx="76" fill="url(#sheet)" filter="url(#soft)"/>
+  <rect x="388" y="216" width="44" height="104" rx="22" fill="#8e96a8"/>
+  <rect x="592" y="216" width="44" height="104" rx="22" fill="#8e96a8"/>
+  <!-- Встреча -->
+  <rect x="356" y="384" width="312" height="116" rx="42" fill="url(#meeting)"/>
+  <!-- Конверт -->
+  <path d="M234 562L476 670Q512 686 548 670L790 562V728A64 64 0 0 1 726 792H298A64 64 0 0 1 234 728Z" fill="url(#letter)" stroke="url(#letter)" stroke-width="36" stroke-linejoin="round" filter="url(#soft)"/>
+</svg>

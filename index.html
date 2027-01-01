@@ -1,12 +1,16 @@
 <!doctype html>
-<html lang="ru" data-ink="light">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Приложения для Mac и инструменты для ИИ-агентов — Илья Баженов</title>
-<meta name="description" content="Приложения для Mac и инструменты для работы с ИИ-агентами: OWA Widget, VoiceGrep, ImpAgent, Walkship, Hopkey, Seatkey, CopyHome, Sash и Routekeeper.">
-<meta property="og:title" content="Приложения для Mac и инструменты для ИИ-агентов — Илья Баженов">
-<meta property="og:description" content="Приложения для Mac и инструменты для работы с ИИ-агентами: OWA Widget, VoiceGrep, ImpAgent, Walkship, Hopkey, Seatkey, CopyHome, Sash и Routekeeper.">
+<title>Программы для Mac и Windows: встречи, почта, код с ИИ — websystems.pro</title>
+<meta name="description" content="13 программ: календарь встреч, микрофон без шума, расшифровка звонков, ИИ-помощники, резервные копии. Вычеркните, что мешает, и увидите решение.">
+<link rel="canonical" href="https://websystems.pro/">
+<link rel="alternate" hreflang="ru" href="https://websystems.pro/">
+<link rel="alternate" hreflang="en" href="https://websystems.pro/en/">
+<link rel="alternate" hreflang="x-default" href="https://websystems.pro/en/">
+<meta property="og:title" content="Вычеркните, что мешает">
+<meta property="og:description" content="13 программ: календарь встреч, микрофон без шума, расшифровка звонков, ИИ-помощники, резервные копии. Вычеркните, что мешает, и увидите решение.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://websystems.pro/">
 <meta property="og:site_name" content="websystems.pro">
@@ -15,27 +19,17 @@
 <meta property="og:image" content="https://websystems.pro/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Девять приложений для рабочего дня: иконки OWA Widget, VoiceGrep, ImpAgent, Walkship, Hopkey, Seatkey, CopyHome, Sash и Routekeeper на дуге над горизонтом">
+<meta property="og:image:alt" content="Вычеркните, что мешает">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://websystems.pro/">
-<link rel="alternate" hreflang="ru" href="https://websystems.pro/">
-<link rel="alternate" hreflang="en" href="https://websystems.pro/en/">
-<link rel="alternate" hreflang="x-default" href="https://websystems.pro/en/">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>
-(function (r) {
-  r.classList.add('js');
-  // тёмная тема, если она включена в системе или у посетителя вечер и ночь (20:00–7:00); выбор кнопкой в шапке важнее
-  var t; try { t = localStorage.getItem('theme'); } catch (e) {}
-  var h = new Date().getHours();
-  r.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: dark)').matches || h >= 20 || h < 7 ? 'dark' : 'light';
-})(document.documentElement);
-</script>
+<link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js'); if (/Windows/.test(navigator.userAgent)) document.documentElement.classList.add('win');</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -57,7 +51,6 @@
    "@type": "Person",
    "@id": "https://websystems.pro/#person",
    "name": "Илья Баженов",
-   "alternateName": "Ilya Bazhenov",
    "url": "https://websystems.pro/",
    "sameAs": [
     "https://github.com/ilyabazhenov"
@@ -67,7 +60,8 @@
    "@type": "WebPage",
    "@id": "https://websystems.pro/#page",
    "url": "https://websystems.pro/",
-   "name": "Приложения для Mac и инструменты для ИИ-агентов — Илья Баженов",
+   "name": "Программы для Mac и Windows: встречи, почта, код с ИИ — websystems.pro",
+   "description": "13 программ: календарь встреч, микрофон без шума, расшифровка звонков, ИИ-помощники, резервные копии. Вычеркните, что мешает, и увидите решение.",
    "inLanguage": "ru",
    "isPartOf": {
     "@id": "https://websystems.pro/#website"
@@ -82,7 +76,7 @@
   {
    "@type": "ItemList",
    "@id": "https://websystems.pro/#apps",
-   "name": "Девять приложений для рабочего дня",
+   "numberOfItems": 13,
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -91,8 +85,9 @@
       "@type": "SoftwareApplication",
       "name": "OWA Widget",
       "url": "https://ilyabazhenov.github.io/mac-owa-widget/ru/",
-      "description": "Календарь в строке меню Mac: встречи из Exchange, Google и iCloud, ссылки на созвоны и MCP для ИИ-ассистента.",
-      "operatingSystem": "macOS 13+",
+      "image": "https://websystems.pro/assets/icons/owawidget.svg",
+      "description": "Показывает встречи рядом с часами и сам находит ссылку на Zoom, Teams или Meet. Там же отвечаете на приглашения, подбираете время, когда свободны все, и читаете рабочую почту.",
+      "operatingSystem": "macOS",
       "applicationCategory": "BusinessApplication",
       "author": {
        "@id": "https://websystems.pro/#person"
@@ -109,13 +104,19 @@
      "position": 2,
      "item": {
       "@type": "SoftwareApplication",
-      "name": "VoiceGrep",
-      "url": "https://voicegrep.com/",
-      "description": "Запись и расшифровка звонков прямо на Mac, с узнаванием собеседников по голосу и поиском через MCP.",
-      "operatingSystem": "macOS 14.4+",
-      "applicationCategory": "BusinessApplication",
+      "name": "Kelvin",
+      "url": "https://kelvinmic.app/",
+      "image": "https://websystems.pro/assets/icons/kelvin.webp",
+      "description": "Убирает из звонка шум вокруг, а голос делает теплее и ближе. Один раз выберите Kelvin вместо обычного микрофона в Zoom, Meet или Teams.",
+      "operatingSystem": "macOS",
+      "applicationCategory": "UtilitiesApplication",
       "author": {
        "@id": "https://websystems.pro/#person"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
       }
      }
     },
@@ -124,13 +125,19 @@
      "position": 3,
      "item": {
       "@type": "SoftwareApplication",
-      "name": "ImpAgent",
-      "url": "https://ilyabazhenov.github.io/imp-agent-crossplatform-releases/",
-      "description": "ИИ-агент для рабочих задач: Jira, Confluence, Bitbucket, Jenkins, TestOps и Kubernetes в одном окне.",
-      "operatingSystem": "macOS, Windows",
-      "applicationCategory": "DeveloperApplication",
+      "name": "VoiceGrep",
+      "url": "https://voicegrep.com/ru/",
+      "image": "https://websystems.pro/assets/icons/voicegrep.svg",
+      "description": "Сам записывает созвон и превращает его в текст: видно, кто и что сказал. Потом спросите, что обещала Аня, и он найдёт это место в прошлых встречах. Расшифровка идёт на вашем Mac, а не в облаке.",
+      "operatingSystem": "macOS",
+      "applicationCategory": "BusinessApplication",
       "author": {
        "@id": "https://websystems.pro/#person"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
       }
      }
     },
@@ -139,13 +146,19 @@
      "position": 4,
      "item": {
       "@type": "SoftwareApplication",
-      "name": "Walkship",
-      "url": "https://walkship.app/ru/",
-      "description": "Голосовой партнёр для проектов: обсуждение превращается в спецификацию, которую реализует Claude Code или Codex.",
-      "operatingSystem": "macOS",
-      "applicationCategory": "DeveloperApplication",
+      "name": "Lotsman",
+      "url": "https://lotsman.work/",
+      "image": "https://websystems.pro/assets/icons/lotsman.svg",
+      "description": "Видит ваши встречи, почту, чаты, Jira и файлы, которые вы подключили. Спросите обычными словами: он найдёт ответ, посчитает и соберёт отчёт, таблицу, слайды или письмо. Отправляете его вы.",
+      "operatingSystem": "macOS, Windows",
+      "applicationCategory": "BusinessApplication",
       "author": {
        "@id": "https://websystems.pro/#person"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
       }
      }
     },
@@ -154,11 +167,28 @@
      "position": 5,
      "item": {
       "@type": "SoftwareApplication",
-      "name": "Hopkey",
-      "url": "https://ilyabazhenov.github.io/Hopkey/",
-      "description": "Палитра в строке меню Mac: ссылки по ключам задач, сниппеты и переключатели по двойному ⌘.",
-      "operatingSystem": "macOS 13+",
-      "applicationCategory": "UtilitiesApplication",
+      "name": "Walkship",
+      "url": "https://walkship.app/ru/",
+      "image": "https://websystems.pro/assets/icons/walkship.webp",
+      "description": "Обсудите идею голосом с телефона: помощник знает код вашего проекта. Скажите «оформляй», и он составит задание, а Claude Code или Codex напишет код на вашем Mac. Когда всё готово, придёт уведомление.",
+      "operatingSystem": "macOS, Android",
+      "applicationCategory": "DeveloperApplication",
+      "author": {
+       "@id": "https://websystems.pro/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "ImpAgent Next",
+      "url": "https://github.com/ilyabazhenov/imp-agent-next/releases",
+      "image": "https://websystems.pro/assets/icons/impagent.svg",
+      "description": "Изучит задачу из Jira, подготовит данные, пройдёт сценарии в браузере и покажет итог. Ещё разберёт упавшую сборку и поправит код. Прежде чем писать в Jira, спросит вас.",
+      "operatingSystem": "macOS, Windows",
+      "applicationCategory": "DeveloperApplication",
       "author": {
        "@id": "https://websystems.pro/#person"
       },
@@ -171,12 +201,34 @@
     },
     {
      "@type": "ListItem",
-     "position": 6,
+     "position": 7,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "ProductRPG",
+      "url": "https://ilyabazhenov.github.io/product-rpg/",
+      "image": "https://websystems.pro/assets/icons/productrpg.svg",
+      "description": "Проверяет, не утекут ли ключи, не пропадут ли данные, заметят ли тесты ошибку. На каждое «да» требует доказательство и говорит, что исправить первым. Продукт здесь герой: чем надёжнее, тем выше уровень.",
+      "operatingSystem": "macOS",
+      "applicationCategory": "DeveloperApplication",
+      "author": {
+       "@id": "https://websystems.pro/#person"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
      "item": {
       "@type": "SoftwareApplication",
       "name": "Seatkey",
       "url": "https://seatkey.dev/",
-      "description": "Локальный OpenAI-совместимый API, который отвечает через подписку Claude Code, Codex или Cursor.",
+      "image": "https://websystems.pro/assets/icons/seatkey.webp",
+      "description": "Obsidian, Raycast и другие программы просят отдельный платный ключ к ИИ. Seatkey отвечает им через подписку Claude Code, Codex или Cursor, которая у вас уже есть.",
       "operatingSystem": "macOS",
       "applicationCategory": "DeveloperApplication",
       "author": {
@@ -186,13 +238,14 @@
     },
     {
      "@type": "ListItem",
-     "position": 7,
+     "position": 9,
      "item": {
       "@type": "SoftwareApplication",
-      "name": "CopyHome",
-      "url": "https://copyhome.app/",
-      "description": "Бекапы сайтов и баз MySQL с сервера на Mac по SSH, по расписанию и с проверкой файлов.",
-      "operatingSystem": "macOS 13+",
+      "name": "Yakor",
+      "url": "https://yakor.dev/ru/",
+      "image": "https://websystems.pro/assets/icons/yakor.svg",
+      "description": "Сайты компании и команды вроде npm install падают с ошибкой сертификата. Yakor находит, что сломалось, и чинит одной кнопкой: браузер, npm, Java и Python. Ставит только с вашего согласия, и всё можно отменить.",
+      "operatingSystem": "macOS",
       "applicationCategory": "UtilitiesApplication",
       "author": {
        "@id": "https://websystems.pro/#person"
@@ -201,13 +254,46 @@
     },
     {
      "@type": "ListItem",
-     "position": 8,
+     "position": 10,
      "item": {
       "@type": "SoftwareApplication",
-      "name": "Sash",
-      "url": "https://usesash.app/#ru",
-      "description": "Окна и рабочий стол Mac на телефоне или планшете с Android, клиент к Sill.",
-      "operatingSystem": "Android 10+",
+      "name": "Routekeeper",
+      "url": "https://getroutekeeper.app/",
+      "image": "https://websystems.pro/assets/icons/routekeeper.webp",
+      "description": "Решает за каждую программу, как ей выходить в интернет: через прокси, напрямую или никак. Если прокси пропал, программа останется без сети, а не пойдёт в обход. Незнакомую можно не пускать совсем.",
+      "operatingSystem": "macOS",
+      "applicationCategory": "UtilitiesApplication",
+      "author": {
+       "@id": "https://websystems.pro/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "CopyHome",
+      "url": "https://copyhome.app/",
+      "image": "https://websystems.pro/assets/icons/copyhome.webp",
+      "description": "По расписанию скачивает с сервера базу данных и файлы на ваш Mac и проверяет, что каждая копия целая. Может зашифровать её и положить в облако. На сервер ничего ставить не нужно.",
+      "operatingSystem": "macOS",
+      "applicationCategory": "UtilitiesApplication",
+      "author": {
+       "@id": "https://websystems.pro/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 12,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Hopkey",
+      "url": "https://ilyabazhenov.github.io/Hopkey/",
+      "image": "https://websystems.pro/assets/icons/hopkey.webp",
+      "description": "Нажмите дважды правую клавишу ⌘, и откроется маленькое окно. В нём одной клавишей можно открыть задачу по номеру, вставить готовый ответ, найти то, что копировали вчера, или выключить микрофон.",
+      "operatingSystem": "macOS",
       "applicationCategory": "UtilitiesApplication",
       "author": {
        "@id": "https://websystems.pro/#person"
@@ -221,16 +307,22 @@
     },
     {
      "@type": "ListItem",
-     "position": 9,
+     "position": 13,
      "item": {
       "@type": "SoftwareApplication",
-      "name": "Routekeeper",
-      "url": "https://getroutekeeper.app/",
-      "description": "Свой сетевой маршрут для каждого приложения на Mac: через прокси, напрямую или блокировать.",
-      "operatingSystem": "macOS 14+",
+      "name": "Sash",
+      "url": "https://usesash.app/#ru",
+      "image": "https://websystems.pro/assets/icons/sash.svg",
+      "description": "Показывает окна и рабочий стол Mac на телефоне или планшете с Android. Нажимайте пальцем, печатайте, копируйте текст в обе стороны. Работает дома и в дороге, без VPN и без аккаунта.",
+      "operatingSystem": "Android, macOS",
       "applicationCategory": "UtilitiesApplication",
       "author": {
        "@id": "https://websystems.pro/#person"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
       }
      }
     }
@@ -241,494 +333,106 @@
 </script>
 </head>
 <body>
-
-<div class="sky" aria-hidden="true"></div>
-<div class="stars" aria-hidden="true"></div>
-
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="websystems.pro — в начало">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path class="hz" d="M3 25h26" stroke-width="2" stroke-linecap="round"/>
-        <circle style="--i:0" cx="4.0" cy="21.0" r="1.95" fill="#2f7bf6"/>
-        <circle style="--i:1" cx="5.2" cy="16.7" r="1.95" fill="#19c2a6"/>
-        <circle style="--i:2" cx="7.9" cy="13.2" r="1.95" fill="#ff6a45"/>
-        <circle style="--i:3" cx="11.6" cy="10.8" r="1.95" fill="#8db86b"/>
-        <circle style="--i:4" cx="16.0" cy="10.0" r="1.95" fill="#f27aa0"/>
-        <circle style="--i:5" cx="20.4" cy="10.8" r="1.95" fill="#5b7cff"/>
-        <circle style="--i:6" cx="24.1" cy="13.2" r="1.95" fill="#14a39a"/>
-        <circle style="--i:7" cx="26.8" cy="16.7" r="1.95" fill="#a57cf0"/>
-        <circle style="--i:8" cx="28.0" cy="21.0" r="1.95" fill="#ffb547"/>
-      </svg>
-    </a>
-    <span class="clock" aria-hidden="true">
-      <svg id="clockIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      <span id="clockTime">07:40</span><span class="phase" id="clockPhase">утро</span>
-    </span>
-    <div class="top-r">
-      <button class="theme" id="themeBtn" type="button" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
-      <nav class="lang" aria-label="Язык"><a href="./" hreflang="ru" lang="ru" aria-current="page">RU</a><a href="en/" hreflang="en" lang="en">EN</a></nav>
-      <a class="top-cta" href="#contact">Контакты</a>
-    </div>
-  </div>
-</header>
-
-<main id="top">
-
-  <!-- 07:40 — утро -->
-  <section class="hero" data-time="07:40" data-sky="#191c37,#7d5a77" data-sky-dark="#141630,#4c3650" data-ink="light" data-stars="0.7" data-phase="утро">
-    <div class="wrap">
-      <div class="eyebrow">Илья Баженов</div>
-      <h1>Девять приложений<br>для рабочего дня</h1>
-      <p class="lead">Я делаю приложения для Mac и инструменты для работы с ИИ-агентами. Здесь девять из них, в том порядке, в каком они пригождаются за день.</p>
-    </div>
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="wrap arc-wrap">
-      <div class="arc">
-        <svg class="path" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path id="arcPath" d=""/></svg>
-        <div class="sun" aria-hidden="true"></div>
-        <div class="horizon" aria-hidden="true"></div>
-        <a class="pt" href="#owawidget" style="--x:8;--y:31"><img src="assets/icons/owawidget.webp" alt="OWA Widget" width="68" height="68"><span class="lbl"><b>OWA Widget</b>09:48</span></a>
-        <a class="pt" href="#voicegrep" style="--x:18.5;--y:54"><img src="assets/icons/voicegrep.webp" alt="VoiceGrep" width="68" height="68"><span class="lbl"><b>VoiceGrep</b>10:47</span></a>
-        <a class="pt" href="#impagent" style="--x:29;--y:72"><img src="assets/icons/impagent.webp" alt="ImpAgent" width="68" height="68"><span class="lbl"><b>ImpAgent</b>11:30</span></a>
-        <a class="pt" href="#walkship" style="--x:39.5;--y:84"><img src="assets/icons/walkship.webp" alt="Walkship" width="68" height="68"><span class="lbl"><b>Walkship</b>13:10</span></a>
-        <a class="pt" href="#hopkey" style="--x:50;--y:88"><img src="assets/icons/hopkey.webp" alt="Hopkey" width="68" height="68"><span class="lbl"><b>Hopkey</b>15:20</span></a>
-        <a class="pt" href="#seatkey" style="--x:60.5;--y:84"><img src="assets/icons/seatkey.webp" alt="Seatkey" width="68" height="68"><span class="lbl"><b>Seatkey</b>17:20</span></a>
-        <a class="pt" href="#copyhome" style="--x:71;--y:72"><img src="assets/icons/copyhome.webp" alt="CopyHome" width="68" height="68"><span class="lbl"><b>CopyHome</b>19:30</span></a>
-        <a class="pt" href="#sash" style="--x:81.5;--y:54"><img src="assets/icons/sash.webp" alt="Sash" width="68" height="68"><span class="lbl"><b>Sash</b>20:30</span></a>
-        <a class="pt" href="#routekeeper" style="--x:92;--y:31"><img src="assets/icons/routekeeper.webp" alt="Routekeeper" width="68" height="68"><span class="lbl"><b>Routekeeper</b>21:30</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09:48 — OWA Widget -->
-  <section class="ch" id="owawidget" data-time="09:48" data-sky="#efe6d8,#f8f3ea" data-sky-dark="#1c1915,#221e19" data-ink="dark" data-phase="утро" style="--accent:#0a64d6">
-    <div class="wrap ch-grid">
-      <div class="ch-text rv">
-        <div class="ch-time">09:48</div>
-        <div class="ch-app">
-          <img src="assets/icons/owawidget.webp" alt="" width="52" height="52">
-          <div><h2 class="ch-name">OWA Widget</h2><span>macOS 13+ · MCP · бесплатно · open source</span></div>
-        </div>
-        <p class="ch-title">Встреча через 12&nbsp;минут. Ссылка уже здесь.</p>
-        <p class="story">Календарь в строке меню: встречи из Exchange, Google и iCloud на одном таймлайне. Ссылку на Teams, Zoom, Webex, Google Meet или KTalk приложение находит само, а кнопка «Подключиться» появляется за полчаса до начала. Через MCP календарь видит и ИИ-ассистент: находит коллег и свободное время, а встречу создаёт только после вашего подтверждения в приложении.</p>
-        <div class="ch-links">
-          <a class="go" href="https://ilyabazhenov.github.io/mac-owa-widget/ru/" target="_blank">Сайт проекта <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-          <a class="sub" href="https://github.com/ilyabazhenov/mac-owa-widget" target="_blank">Исходники на GitHub</a>
-        </div>
-      </div>
-      <div class="ch-visual rv">
-        <div class="v owa" aria-hidden="true">
-          <div class="owa-mb">
-            <span class="owa-mb-l"><b>Почта</b><span>Файл</span><span>Правка</span><span>Вид</span></span>
-            <span class="owa-mb-r"><span class="owa-st"><i class="pulse"></i>Планёрка · 12 мин</span><span>✉︎ 1</span><span class="mono">Пн 09:48</span></span>
-          </div>
-          <div class="owa-body">
-            <div class="owa-pop">
-              <div class="owa-inv step"><span class="owa-tag">Новое</span><span><b>Демо для клиента</b><small>Пт, 15:00 · приглашение</small></span><span class="owa-btn">Принять</span></div>
-              <div class="owa-day">Понедельник</div>
-              <div class="owa-r past"><span class="t">09:00</span><span class="e"><b>Почта и кофе</b></span></div>
-              <div class="owa-r now step" style="--d:.2s"><span class="t">10:00</span><span class="e"><b>Планёрка</b><small>Zoom · 6 участников</small></span><span class="owa-join">Подключиться</span></div>
-              <div class="owa-r step" style="--d:.35s"><span class="t">11:00</span><span class="e"><b>Ревью релиза</b><small>Teams</small></span></div>
-              <div class="owa-r free step" style="--d:.5s"><span class="t">12:30</span><span class="e">Свободно до 14:00</span></div>
-            </div>
-            <div class="owa-kbd step" style="--d:.7s"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>J</kbd><span>подключиться из любого приложения</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10:47 — VoiceGrep -->
-  <section class="ch" id="voicegrep" data-time="10:47" data-sky="#eef1ee,#f7f8f4" data-sky-dark="#151a19,#1a1f1d" data-ink="dark" data-phase="утро" style="--accent:#0b8f78">
-    <div class="wrap ch-grid flip">
-      <div class="ch-text rv">
-        <div class="ch-time">10:47</div>
-        <div class="ch-app">
-          <img src="assets/icons/voicegrep.webp" alt="" width="52" height="52">
-          <div><h2 class="ch-name">VoiceGrep</h2><span>macOS 14.4+ · v1.9 · MCP · 100% локально</span></div>
-        </div>
-        <p class="ch-title">Расшифровка созвонов прямо на Mac.</p>
-        <p class="story">Записывает две дорожки — микрофон и звук звонка. После звонка расшифровывает запись на устройстве и подписывает реплики. Собеседников узнаёт по голосу: каждого достаточно назвать один раз. В облако ничего не отправляется. Если включить MCP, по архиву встреч смогут искать Claude Code, Codex и Cursor.</p>
-        <div class="ch-links">
-          <a class="go" href="https://voicegrep.com/" target="_blank">Сайт проекта <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-          <a class="sub" href="https://voicegrep.com/#t-install" target="_blank">Скачать</a>
-        </div>
-      </div>
-      <div class="ch-visual rv">
-        <div class="v vg" aria-hidden="true">
-          <div class="vg-top"><span class="vg-ok">✓ Расшифровано на Mac</span><b>Планёрка</b><span class="mono">10:00–10:47</span></div>
-          <div class="vg-wave" id="wave"></div>
-          <div class="vg-lines">
-            <div class="ln step" style="--d:.1s"><span class="who" style="--sp:#6a4fe0">Аня<em>по голосу</em></span><p>Сборку под Intel оставляем?</p></div>
-            <div class="ln step" style="--d:.45s"><span class="who" style="--sp:#0b8f78">Я</span><p>Оставляем, но только в бете.</p></div>
-            <div class="ln step" style="--d:.8s"><span class="who" style="--sp:#c0567a">Дима<em>по голосу</em></span><p>Тогда я обновлю чек-лист релиза.</p></div>
-            <div class="ln unk step" style="--d:1.15s"><span class="who" style="--sp:#a46400">Собеседник 4<em>новый голос</em></span><p>По оплате с нашей стороны всё готово.</p><span class="vg-name">Назвать…</span></div>
-          </div>
-          <div class="vg-foot mono">Whisper на Neural Engine · без облака</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11:30 — ImpAgent -->
-  <section class="ch" id="impagent" data-time="11:30" data-sky="#eceef1,#f6f6f5" data-sky-dark="#17191d,#1c1e21" data-ink="dark" data-phase="день" style="--accent:#e24e2a">
-    <div class="wrap ch-grid">
-      <div class="ch-text rv">
-        <div class="ch-time">11:30</div>
-        <div class="ch-app">
-          <img src="assets/icons/impagent.webp" alt="" width="52" height="52">
-          <div><h2 class="ch-name">ImpAgent</h2><span>macOS и Windows · MCP · своя модель</span></div>
-        </div>
-        <p class="ch-title">Jira, Jenkins и Bitbucket в одном окне с агентом.</p>
-        <p class="story">Чат с моделью, файлы, шелл и git, а рядом Jira, Confluence, Bitbucket, Jenkins, TestOps и Kubernetes. Агент сам собирает контекст задачи, правки предлагает по одной, с диффом и подтверждением. Через MCP те же инструменты доступны в Cursor, Claude Code и Codex.</p>
-        <div class="ch-links">
-          <a class="go" href="https://ilyabazhenov.github.io/imp-agent-crossplatform-releases/" target="_blank">Сайт проекта <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-          <a class="sub" href="https://github.com/ilyabazhenov/imp-agent-crossplatform-releases/releases/latest" target="_blank">Скачать</a>
-        </div>
-      </div>
-      <div class="ch-visual rv">
-        <div class="v imp" aria-hidden="true">
-          <div class="imp-top"><img src="assets/icons/impagent.webp" alt="" width="22" height="22"><b>ImpAgent</b><span class="mono">~/work/payments</span></div>
-          <div class="imp-body">
-            <div class="imp-u">Почему ночью упала сборка по PAY-218?</div>
-            <div class="imp-tools">
-              <span class="step" style="--d:.1s">Jira · PAY-218</span>
-              <span class="step" style="--d:.3s">Jenkins · #1452</span>
-              <span class="step" style="--d:.5s">Bitbucket · PR 311</span>
-              <span class="step" style="--d:.7s">TestOps · 3 теста</span>
-            </div>
-            <div class="imp-a step" style="--d:1s">Падает миграция: в PR 311 поле <code>amount</code> переименовали в <code>amount_minor</code>, а фикстуры остались старыми. Предлагаю правку:</div>
-            <div class="imp-diff mono step" style="--d:1.2s"><div class="f">tests/fixtures/payments.yml</div><div class="del">-   amount: 100</div><div class="add">+   amount_minor: 10000</div></div>
-            <div class="imp-act step" style="--d:1.35s"><span class="pri">Применить</span><span>Отклонить</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 13:10 — Walkship -->
-  <section class="ch" id="walkship" data-time="13:10" data-sky="#e3ecd6,#f3f4e6" data-sky-dark="#171c13,#1d2218" data-ink="dark" data-phase="день" style="--accent:#4e7f2c">
-    <div class="wrap ch-grid flip">
-      <div class="ch-text rv">
-        <div class="ch-time">13:10</div>
-        <div class="ch-app">
-          <img src="assets/icons/walkship.webp" alt="" width="52" height="52">
-          <div><h2 class="ch-name">Walkship</h2><span>бета · Mac + телефон · RU / EN</span></div>
-        </div>
-        <p class="ch-title">Ушёл гулять — вернулся к&nbsp;готовому PR.</p>
-        <p class="story">Голосовой партнёр для проектов: фичу можно обсудить на прогулке, а Walkship знает код, историю git и прошлые разговоры. По команде «оформляй» разговор становится спецификацией с критериями готовности, Claude Code или Codex реализует её на вашем Mac, а на телефон приходит пуш.</p>
-        <div class="ch-links">
-          <a class="go" href="https://walkship.app/ru/" target="_blank">Сайт проекта <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-          <a class="sub" href="https://github.com/ilyabazhenov/walkship" target="_blank">GitHub</a>
-        </div>
-      </div>
-      <div class="ch-visual rv">
-        <div class="v walk" aria-hidden="true">
-          <div class="walk-talk">
-            <svg viewBox="0 0 40 300" preserveAspectRatio="none"><path d="M10 0 C 40 60, -10 120, 20 170 S 0 260, 18 300"/></svg>
-            <div class="bub me step" style="--d:.1s"><span class="mono">13:14</span>А если экспорт сразу в CSV, с выбором колонок?</div>
-            <div class="bub ai step" style="--d:.5s"><span class="mono">13:15</span>Тогда в критерии — порядок колонок и кодировка. Записал.</div>
-            <div class="bub me short step" style="--d:.9s"><span class="mono">13:31</span>Оформляй.</div>
-          </div>
-          <div class="phone step" style="--d:1.3s">
-            <div class="phone-scr">
-              <div class="ph-island"></div>
-              <div class="ph-date">понедельник</div>
-              <div class="ph-time">14:02</div>
-              <div class="ph-notif"><img src="assets/icons/walkship.webp" alt="" width="30" height="30"><div><b>Walkship <span>сейчас</span></b><p>«Экспорт в CSV» готов: 4 из 4 критериев, проверки прошли. Скажите «открывай» — будет PR.</p></div></div>
-              <div class="ph-bar"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 15:20 — Hopkey -->
-  <section class="ch" id="hopkey" data-time="15:20" data-sky="#f2e8d2,#f8f2e5" data-sky-dark="#1e1a13,#241f17" data-ink="dark" data-phase="день" style="--accent:#c97c00">
-    <div class="wrap ch-grid">
-      <div class="ch-text rv">
-        <div class="ch-time">15:20</div>
-        <div class="ch-app">
-          <img src="assets/icons/hopkey.webp" alt="" width="52" height="52">
-          <div><h2 class="ch-name">Hopkey</h2><span>macOS 13+ · v1.7 · бесплатно · open source</span></div>
-        </div>
-        <p class="ch-title">Двойной ⌘ — и&nbsp;всё мелкое уже под рукой.</p>
-        <p class="story">Палитра в строке меню: двойной правый ⌘ и одна буква. Номер задачи из чата открывается ссылкой — Jira, GitHub, GitLab или свой шаблон. Ссылка на комнату или шаблонный ответ вставляются цифрой, а микрофон выключается для всей системы перед звонком. Всё локально, без аккаунта, и в русской раскладке тоже.</p>
-        <div class="ch-links">
-          <a class="go" href="https://ilyabazhenov.github.io/Hopkey/" target="_blank">Сайт проекта <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-          <a class="sub" href="https://github.com/ilyabazhenov/Hopkey/releases/latest" target="_blank">Скачать</a>
-        </div>
-      </div>
-      <div class="ch-visual rv">
-        <div class="v hk" aria-hidden="true">
-          <div class="hk-msg"><span class="hk-av">А</span><p><b>Аня</b>Глянь <span class="key">PROJ-4821</span>, там опять падает оплата</p></div>
-          <div class="hk-pal step" style="--d:.15s">
-            <div class="hk-q"><kbd>⌘</kbd><kbd>⌘</kbd><span>Поиск: приложения, команды, калькулятор…</span></div>
-            <div class="hk-sec">Переключатели</div>
-            <div class="hk-tiles"><span class="mute">Микрофон<small>выкл</small><kbd>M</kbd></span><span>Звук<small>AirPods · 62%</small><kbd>A</kbd></span><span>Не спать<small>выкл</small><kbd>K</kbd></span></div>
-            <div class="hk-sec">Ключи и сниппеты</div>
-            <div class="hk-row"><span>Открыть ссылку по ключу</span><kbd>Q</kbd></div>
-            <div class="hk-chips"><span><i style="--c:#13968a">1</i>Комната созвона</span><span><i style="--c:#7b61d9">2</i>«Посмотрю после обеда»</span></div>
-          </div>
-          <div class="hk-note step" style="--d:.55s"><img src="assets/icons/hopkey.webp" alt="" width="34" height="34"><span><b>PROJ-4821 <em>сейчас</em></b>Нажмите, чтобы открыть ссылку</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 17:20 — Seatkey -->
-  <section class="ch" id="seatkey" data-time="17:20" data-sky="#f3d9b4,#eec393" data-sky-dark="#291e14,#32241a" data-ink="dark" data-phase="вечер" style="--accent:#3550d8">
-    <div class="wrap ch-grid flip">
-      <div class="ch-text rv">
-        <div class="ch-time">17:20</div>
-        <div class="ch-app">
-          <img src="assets/icons/seatkey.webp" alt="" width="52" height="52">
-          <div><h2 class="ch-name">Seatkey</h2><span>macOS · Apple Silicon · OpenAI / Anthropic API</span></div>
-        </div>
-        <p class="ch-title">Подписка на Claude Code вместо API-ключа.</p>
-        <p class="story">Obsidian, Raycast, Open WebUI и свои скрипты просят OpenAI API. Seatkey поднимает на 127.0.0.1 совместимый адрес и отвечает через Claude Code, Codex или Cursor — по подписке, которая у вас уже есть. Отдельный ключ и второй счёт не нужны.</p>
-        <div class="ch-links">
-          <a class="go" href="https://seatkey.dev/" target="_blank">Сайт проекта <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-          <a class="sub" href="https://github.com/ilyabazhenov/seatkey-releases/releases/latest" target="_blank">Скачать</a>
-        </div>
-      </div>
-      <div class="ch-visual rv">
-        <div class="v seat" aria-hidden="true">
-          <svg class="seat-map" viewBox="0 0 560 220">
-            <path class="wire" d="M138 38 C 185 38, 185 98, 222 98"/>
-            <path class="wire" d="M138 110 L 222 110"/>
-            <path class="wire" d="M138 182 C 185 182, 185 122, 222 122"/>
-            <path class="wire" d="M338 98 C 375 98, 375 38, 422 38"/>
-            <path class="wire" d="M338 110 L 422 110"/>
-            <path class="wire" d="M338 122 C 375 122, 375 182, 422 182"/>
-            <rect class="chip" x="12" y="18" width="126" height="40" rx="12"/><text x="75" y="43" text-anchor="middle">Obsidian</text>
-            <rect class="chip" x="12" y="90" width="126" height="40" rx="12"/><text x="75" y="115" text-anchor="middle">Raycast</text>
-            <rect class="chip" x="12" y="162" width="126" height="40" rx="12"/><text x="75" y="187" text-anchor="middle">Open WebUI</text>
-            <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6890ff"/><stop offset="1" stop-color="#2246be"/></linearGradient></defs>
-            <rect x="222" y="60" width="116" height="100" rx="24" fill="url(#sk)"/>
-            <circle cx="280" cy="92" r="13" fill="#fff"/>
-            <path d="M272 101 L 268 128 Q 267 132 271 132 L 289 132 Q 293 132 292 128 L 288 101 Z" fill="#fff"/>
-            <text x="280" y="182" text-anchor="middle" class="small">127.0.0.1:8899</text>
-            <rect class="agent" x="422" y="18" width="126" height="40" rx="12"/><text x="485" y="43" text-anchor="middle">Claude Code</text>
-            <rect class="agent" x="422" y="90" width="126" height="40" rx="12"/><text x="485" y="115" text-anchor="middle">Codex</text>
-            <rect class="agent" x="422" y="162" width="126" height="40" rx="12"/><text x="485" y="187" text-anchor="middle">Cursor</text>
-          </svg>
-          <div class="seat-term mono">
-            <div><span class="p">$</span> curl 127.0.0.1:8899/e/obsidian/v1/chat/completions \</div>
-            <div>&nbsp;&nbsp;-d '{"messages":[{"role":"user","content":"Сожми заметку"}]}'</div>
-            <div class="o step" style="--d:.4s">data: {"choices":[{"delta":{"content":"1. Релиз — в пятницу…"}}]}</div>
-            <div class="d step" style="--d:.8s"># ответил Claude Code, по подписке</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 19:30 — CopyHome -->
-  <section class="ch" id="copyhome" data-time="19:30" data-sky="#33304f,#8c6070" data-sky-dark="#1c1a2c,#2a2130" data-ink="light" data-stars="0.35" data-phase="вечер" style="--accent:#0e8c82">
-    <div class="wrap ch-grid">
-      <div class="ch-text rv">
-        <div class="ch-time">19:30</div>
-        <div class="ch-app">
-          <img src="assets/icons/copyhome.webp" alt="" width="52" height="52">
-          <div><h2 class="ch-name">CopyHome</h2><span>macOS 13+ · SSH · MySQL и каталоги</span></div>
-        </div>
-        <p class="ch-title">Сервер может упасть. Копия уже&nbsp;дома.</p>
-        <p class="story">Бекапы сайтов и баз MySQL на ваш Mac. По расписанию CopyHome заходит на сервер по SSH, снимает дампы и архивы каталогов, скачивает и проверяет каждый файл, а копию может положить в Яндекс Диск. На сервере ничего ставить не нужно.</p>
-        <div class="ch-links">
-          <a class="go" href="https://copyhome.app/" target="_blank">Сайт проекта <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-          <a class="sub" href="https://github.com/ilyabazhenov/copyhome/releases/latest" target="_blank">Скачать</a>
-        </div>
-      </div>
-      <div class="ch-visual rv">
-        <div class="v cp" aria-hidden="true">
-          <div class="cp-mb">
-            <span class="cp-mb-l"><b>Finder</b><span>Файл</span><span>Правка</span><span>Вид</span></span>
-            <span class="cp-mb-r"><span class="cp-tray"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 7.2 8 2.8l5.5 4.4V13a.7.7 0 0 1-.7.7H3.2a.7.7 0 0 1-.7-.7z"/><path d="M8 6.2v4.6M6 8.9l2 2 2-2"/></svg></span><span class="mono">Пн 19:30</span></span>
-          </div>
-          <div class="cp-body">
-            <div class="cp-menu">
-              <div class="cp-r step" style="--d:0.10s"><span class="cp-av" style="--c:#0e8c82">М</span><span><b>Магазин</b><small>MySQL · uploads · 1,5 ГБ</small></span><span class="cp-st ok">✓ 19:04</span></div>
-              <div class="cp-r step" style="--d:0.25s"><span class="cp-av" style="--c:#5b6bd6">C</span><span><b>CRM</b><small>MySQL · storage · 640 МБ</small></span><span class="cp-st ok">✓ 19:12</span></div>
-              <div class="cp-r step" style="--d:0.40s"><span class="cp-av" style="--c:#c2603a">Б</span><span><b>Блог</b><small>скачивается…</small><i class="cp-bar"><i></i></i></span><span class="cp-st run">62%</span></div>
-              <div class="cp-sep"></div>
-              <div class="cp-act step" style="--d:.6s">Запустить все бекапы</div>
-              <div class="cp-act step" style="--d:.7s">Открыть папку бекапов</div>
-            </div>
-            <div class="cp-note step" style="--d:1s"><img src="assets/icons/copyhome.webp" alt="" width="34" height="34"><span><b>CopyHome <em>сейчас</em></b>Магазин: бекап готов, проверен и выгружен</span></div>
-          </div>
-          <div class="cp-foot mono"><span>ssh, mysqldump, tar</span><i>→</i><span>ваш Mac</span><i>→</i><span>Яндекс Диск</span><b>sha256 ✓</b></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 20:30 — Sash -->
-  <section class="ch" id="sash" data-time="20:30" data-sky="#222543,#4e3c5c" data-sky-dark="#171829,#1f1a2b" data-ink="light" data-stars="0.6" data-phase="вечер" style="--accent:#5a92ff">
-    <div class="wrap ch-grid flip">
-      <div class="ch-text rv">
-        <div class="ch-time">20:30</div>
-        <div class="ch-app">
-          <img src="assets/icons/sash.webp" alt="" width="52" height="52">
-          <div><h2 class="ch-name">Sash</h2><span>Android 10+ · v1.3 · бесплатно · open source</span></div>
-        </div>
-        <p class="ch-title">Mac в&nbsp;другой комнате. Его окна&nbsp;— в&nbsp;руке.</p>
-        <p class="story">Окна и весь рабочий стол Mac на телефоне или планшете с Android. Касание — клик, нижняя половина экрана — трекпад, ⌘ и shift фиксируются для сочетаний, буфер обмена работает в обе стороны. Дома по Wi‑Fi, вне дома через Tailscale. На Mac работает бесплатный Sill без изменений, Sash — неофициальный клиент к нему.</p>
-        <div class="ch-links">
-          <a class="go" href="https://usesash.app/#ru" target="_blank">Сайт проекта <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-          <a class="sub" href="https://github.com/ilyabazhenov/sill-android/releases/latest" target="_blank">Скачать</a>
-        </div>
-      </div>
-      <div class="ch-visual rv">
-        <div class="v sh" aria-hidden="true">
-          <div class="sh-phone">
-            <div class="sh-st mono"><span>20:30</span><span class="sh-sig"><i></i><i></i><i></i><b></b></span></div>
-            <div class="sh-mac">
-              <div class="sh-mb"><b>Терминал</b><span>Файл</span><span>Правка</span><span>Вид</span><span class="sh-clk mono">Пн 20:30</span></div>
-              <div class="sh-win">
-                <div class="sh-tb"><i style="--c:#ff5f57"></i><i style="--c:#febc2e"></i><i style="--c:#28c840"></i><span class="mono">claude — ~/work/shop</span></div>
-                <div class="sh-term mono">
-                  <div class="step" style="--d:.1s"><span class="p">&gt;</span> обнови зависимости и прогони тесты</div>
-                  <div class="ok step" style="--d:.45s">✓ 42 теста прошли</div>
-                  <div class="step" style="--d:.8s">Закоммитить? <span class="y">y</span>/n<i class="sh-caret"></i></div>
-                </div>
-              </div>
-              <svg class="sh-cur" viewBox="0 0 18 26"><path d="M1.5 1.5v20l5-4.6 3.4 7.6 3.3-1.5-3.3-7.4h6.6z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="sh-chips"><span class="on"><i class="t"></i>Терминал</span><span><i></i>Safari</span><span><i class="w"></i>Стол</span></div>
-            <div class="sh-keys mono"><span>esc</span><span>tab</span><span>ctrl</span><span>opt</span><span class="on">⌘</span><span>⇧</span><span>←</span><span>→</span></div>
-            <div class="sh-pad"><span class="sh-touch"></span><span class="sh-hint">трекпад</span></div>
-          </div>
-          <div class="sh-foot mono"><span>Android</span><i>→</i><span>Wi‑Fi или Tailscale</span><i>→</i><span>Sill на Mac</span><b>TLS 1.3</b></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 21:30 — Routekeeper -->
-  <section class="ch" id="routekeeper" data-time="21:30" data-sky="#121834,#0a0f1f" data-ink="light" data-stars="0.85" data-phase="ночь" style="--accent:#ffb547">
-    <div class="wrap ch-grid">
-      <div class="ch-text rv">
-        <div class="ch-time">21:30</div>
-        <div class="ch-app">
-          <img src="assets/icons/routekeeper.webp" alt="" width="52" height="52">
-          <div><h2 class="ch-name">Routekeeper</h2><span>публичная бета · macOS 14+ · нотаризован</span></div>
-        </div>
-        <p class="ch-title">Свой маршрут для каждого приложения.</p>
-        <p class="story">Для каждого приложения — своё правило: через прокси, напрямую, блокировать или спрашивать. Например, мессенджер через прокси, банк напрямую, незнакомая программа заблокирована. Всё, что прошло мимо прокси, видно отдельно.</p>
-        <div class="ch-links">
-          <a class="go" href="https://getroutekeeper.app/" target="_blank">Сайт проекта <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-          <a class="sub" href="https://github.com/ilyabazhenov/routekeeper" target="_blank">GitHub</a>
-        </div>
-      </div>
-      <div class="ch-visual rv">
-        <div class="v rk" aria-hidden="true">
-          <div class="rk-top"><img src="assets/icons/routekeeper.webp" alt="" width="24" height="24"><b>Обзор</b><span class="rk-live mono">через прокси: 3 · 2,4 МБ/с</span></div>
-          <div class="rk-rows">
-            <div class="rk-r step" style="--d:.1s"><span class="rk-ai" style="--c:#2a9fd8">Tg</span><span>Telegram</span><span class="rt px">через прокси</span></div>
-            <div class="rk-r step" style="--d:.25s"><span class="rk-ai" style="--c:#3a3f52">&gt;_</span><span>Терминал<small>git, npm, curl — тоже</small></span><span class="rt px">через прокси</span></div>
-            <div class="rk-r step" style="--d:.4s"><span class="rk-ai" style="--c:#1f9a52">₽</span><span>Банк</span><span class="rt dr">напрямую</span></div>
-            <div class="rk-r step" style="--d:.55s"><span class="rk-ai" style="--c:#5a6283">?</span><span>Незнакомый апдейтер</span><span class="rt bl">заблокирован</span></div>
-            <div class="rk-ask step" style="--d:.8s"><span class="q"><b>VideoTool</b> хочет в сеть</span><span class="opts"><span>Через прокси</span><span>Напрямую</span><span>Блок</span></span></div>
-          </div>
-          <div class="rk-foot mono"><span>Мимо прокси: <b>0</b></span><span>Правил: 14</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 22:40 — как приложения работают вместе -->
-  <section class="ch eco" id="ecosystem" data-time="22:40" data-sky="#0e1430,#090d1c" data-ink="light" data-stars="0.95" data-phase="ночь">
-    <div class="wrap">
-      <div class="eco-head rv">
-        <div class="ch-time">22:40</div>
-        <h2>Вместе они работают на&nbsp;вашего агента.</h2>
-        <p class="story">Это Claude Code или Codex на вашем Mac. Слева приложения, которые рассказывают ему о вашем дне, справа — те, что дают ему работу и доступ.</p>
-      </div>
-
-      <div class="eco-sky rv" id="ecoSky">
-        <svg class="eco-lines" id="ecoLines" aria-hidden="true"></svg>
-        <div class="eco-rise" aria-hidden="true"><div class="eco-orb"></div></div>
-        <div class="horizon" aria-hidden="true"></div>
-        <a class="eco-pt" data-app="owa" href="#owawidget" style="--x:8;--y:25;--c:#2f7bf6"><img src="assets/icons/owawidget.webp" alt="" width="60" height="60"><span class="lbl"><b>OWA Widget</b>встречи, коллеги</span></a>
-        <a class="eco-pt" data-app="vg" href="#voicegrep" style="--x:25;--y:53;--c:#19c2a6"><img src="assets/icons/voicegrep.webp" alt="" width="60" height="60"><span class="lbl"><b>VoiceGrep</b>договорённости</span></a>
-        <a class="eco-pt" data-app="imp" href="#impagent" style="--x:42;--y:69;--c:#ff6a45"><img src="assets/icons/impagent.webp" alt="" width="60" height="60"><span class="lbl"><b>ImpAgent</b>задачи, сборки</span></a>
-        <a class="eco-pt" data-app="walk" href="#walkship" style="--x:58;--y:69;--c:#8db86b"><img src="assets/icons/walkship.webp" alt="" width="60" height="60"><span class="lbl"><b>Walkship</b>спецификации</span></a>
-        <a class="eco-pt" data-app="seat" href="#seatkey" style="--x:75;--y:53;--c:#5b7cff"><img src="assets/icons/seatkey.webp" alt="" width="60" height="60"><span class="lbl"><b>Seatkey</b>подписка как API</span></a>
-        <a class="eco-pt" data-app="rk" data-out="1" href="#routekeeper" style="--x:92;--y:25;--c:#ffb547"><img src="assets/icons/routekeeper.webp" alt="" width="60" height="60"><span class="lbl"><b>Routekeeper</b>маршрут в сеть</span></a>
-        <div class="eco-agent"><b>Ваш агент</b><span>Claude Code · Codex</span></div>
-        <span class="eco-cap l">знают о вашем дне</span>
-        <span class="eco-cap r">дают работу и доступ</span>
-      </div>
-
-      <div class="eco-ex rv">
-        <div class="eco-ex-h">Например</div>
-        <div class="eco-sc-list">
-          <button class="eco-sc" type="button" data-apps="owa vg imp" aria-pressed="false">
-            <span class="q">«Подготовь меня к планёрке»</span>
-            <ul>
-              <li style="--c:#2f7bf6"><i></i><span><b>OWA Widget</b> — когда и кто придёт</span></li>
-              <li style="--c:#19c2a6"><i></i><span><b>VoiceGrep</b> — что решили в прошлый раз</span></li>
-              <li style="--c:#ff6a45"><i></i><span><b>ImpAgent</b> — задачи и сборки по теме</span></li>
-            </ul>
-          </button>
-          <button class="eco-sc" type="button" data-apps="walk rk" aria-pressed="false">
-            <span class="q">«Сделай, что обсудили на прогулке»</span>
-            <ul>
-              <li style="--c:#8db86b"><i></i><span><b>Walkship</b> — спецификация с критериями</span></li>
-              <li style="--c:#ffb547"><i></i><span><b>Routekeeper</b> — npm и git через прокси</span></li>
-            </ul>
-          </button>
-          <button class="eco-sc" type="button" data-apps="seat" aria-pressed="false">
-            <span class="q">Obsidian: «Сожми заметку»</span>
-            <ul>
-              <li style="--c:#5b7cff"><i></i><span><b>Seatkey</b> — ответ по подписке Claude Code, без API-ключа</span></li>
-            </ul>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 23:50 — все проекты и контакты -->
-  <section class="end" id="contact" data-time="23:50" data-sky="#07080d,#0c0e17" data-ink="light" data-stars="1" data-phase="ночь">
-    <div class="wrap">
-      <div class="rv">
-        <h2>Все проекты</h2>
-        <nav class="index" aria-label="Все проекты">
-          <a href="https://ilyabazhenov.github.io/mac-owa-widget/ru/" target="_blank"><img src="assets/icons/owawidget.webp" alt="" width="40" height="40"><span><b>OWA Widget</b><span>календарь в строке меню</span></span></a>
-          <a href="https://voicegrep.com/" target="_blank"><img src="assets/icons/voicegrep.webp" alt="" width="40" height="40"><span><b>VoiceGrep</b><span>расшифровка звонков на Mac</span></span></a>
-          <a href="https://ilyabazhenov.github.io/imp-agent-crossplatform-releases/" target="_blank"><img src="assets/icons/impagent.webp" alt="" width="40" height="40"><span><b>ImpAgent</b><span>агент для рабочих задач</span></span></a>
-          <a href="https://walkship.app/ru/" target="_blank"><img src="assets/icons/walkship.webp" alt="" width="40" height="40"><span><b>Walkship</b><span>голосовой партнёр для кода</span></span></a>
-          <a href="https://ilyabazhenov.github.io/Hopkey/" target="_blank"><img src="assets/icons/hopkey.webp" alt="" width="40" height="40"><span><b>Hopkey</b><span>палитра в строке меню</span></span></a>
-          <a href="https://seatkey.dev/" target="_blank"><img src="assets/icons/seatkey.webp" alt="" width="40" height="40"><span><b>Seatkey</b><span>подписка как OpenAI API</span></span></a>
-          <a href="https://copyhome.app/" target="_blank"><img src="assets/icons/copyhome.webp" alt="" width="40" height="40"><span><b>CopyHome</b><span>бекапы серверов на Mac</span></span></a>
-          <a href="https://usesash.app/#ru" target="_blank"><img src="assets/icons/sash.webp" alt="" width="40" height="40"><span><b>Sash</b><span>окна Mac на Android</span></span></a>
-          <a href="https://getroutekeeper.app/" target="_blank"><img src="assets/icons/routekeeper.webp" alt="" width="40" height="40"><span><b>Routekeeper</b><span>маршруты для приложений</span></span></a>
-        </nav>
-      </div>
-      <div class="contact rv">
-        <div>
-          <h2>Контакты</h2>
-          <p class="story">Вопросы, баги и предложения по любому из проектов — пишите на GitHub.</p>
-        </div>
-        <!-- TODO: почта / Telegram, например <a class="go" href="mailto:hello@websystems.pro">hello@websystems.pro</a> -->
-        <a class="go" href="https://github.com/ilyabazhenov" target="_blank">github.com/ilyabazhenov <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-      </div>
-    </div>
-  </section>
+<main class="p">
+<section class="split idle">
+<div class="rest" aria-hidden="true"><i></i></div>
+<header class="ph"><a class="brand" href="./"><img src="assets/favicon.svg" width="34" height="34" alt="">websystems.pro</a><nav aria-label="Язык и ссылки"><a href="./" lang="ru" hreflang="ru" aria-current="page">RU</a><a href="en/" lang="en" hreflang="en">EN</a><a href="https://github.com/ilyabazhenov">GitHub</a></nav></header>
+<div class="lc">
+<h1>Вычеркните, что мешает</h1>
+<p class="lead">13 программ для Mac, часть и для Windows. По одной на помеху.</p>
+<div class="gp"><h2>Рабочий день</h2><ul>
+<li class="it c-owawidget" id="owawidget" data-id="owawidget">
+<button type="button" aria-expanded="false" aria-controls="s-owawidget"><img class="app-ic" src="assets/icons/owawidget.svg" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">Ссылка на созвон потерялась в почте</span></span><small>OWA Widget<i> · календарь и рабочая почта</i></small></span></button>
+<div class="sol" id="s-owawidget"><div class="in"><div class="tx"><p class="who"><img class="app-ic" src="assets/icons/owawidget.svg" width="44" height="44" alt=""><span><b>OWA Widget</b><small>Календарь и рабочая почта</small></span></p><h3>Созвон через две минуты. Ссылка уже здесь</h3><p class="ds">Показывает встречи рядом с часами и сам находит ссылку на Zoom, Teams или Meet. Там же отвечаете на приглашения, подбираете время, когда свободны все, и читаете рабочую почту.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/mac-owa-widget/releases/latest">Скачать</a><a class="site" href="https://ilyabazhenov.github.io/mac-owa-widget/ru/">Сайт OWA Widget</a><span class="now on-win">Версии для Windows пока нет</span></p><p class="terms">Mac · бесплатно · почта и подбор времени для Exchange</p></div><div class="art a-owawidget" aria-hidden="true"><div><div class="w mb"><span>Почта</span><span class="grow"></span><b class="live">Планёрка через 2 мин</b><span>Пн 9:58</span></div><div class="w pop"><small>Сегодня, понедельник</small><div class="ln on"><em>10:00</em><span><b>Планёрка</b><small>Zoom · 6 человек</small></span><u>Подключиться</u></div><div class="ln"><em>11:30</em><span><b>Ревью релиза</b><small>Teams</small></span></div><div class="ln"><em>13:00</em><span><b>Демо заказчику</b><small>Новое приглашение</small></span><u>Принять</u></div></div></div></div></div></div>
+</li>
+<li class="it c-kelvin" id="kelvin" data-id="kelvin">
+<button type="button" aria-expanded="false" aria-controls="s-kelvin"><img class="app-ic" src="assets/icons/kelvin.webp" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">На звонке слышно весь офис</span></span><small>Kelvin<i> · микрофон без шума</i></small></span></button>
+<div class="sol" id="s-kelvin"><div class="in"><div class="tx"><p class="who"><img class="app-ic" src="assets/icons/kelvin.webp" width="44" height="44" alt=""><span><b>Kelvin</b><small>Микрофон без шума</small></span></p><h3>Слышно вас, а не офис</h3><p class="ds">Убирает из звонка шум вокруг, а голос делает теплее и ближе. Один раз выберите Kelvin вместо обычного микрофона в Zoom, Meet или Teams.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/kelvin/releases/latest/download/Kelvin.dmg">Скачать</a><a class="site" href="https://kelvinmic.app/" hreflang="en">Сайт Kelvin</a><span class="now on-win">Не для Windows</span></p><p class="terms">Mac · бесплатно · на английском</p></div><div class="art a-kelvin" aria-hidden="true"><div><div class="wv"><div><i style="--h:30%;--i:0"></i><i style="--h:80%;--i:1"></i><i style="--h:69%;--i:2"></i><i style="--h:58%;--i:3"></i><i style="--h:47%;--i:4"></i><i style="--h:36%;--i:5"></i><i style="--h:86%;--i:6"></i><i style="--h:75%;--i:7"></i><i style="--h:64%;--i:8"></i><i style="--h:53%;--i:9"></i><i style="--h:42%;--i:10"></i><i style="--h:31%;--i:11"></i><i style="--h:81%;--i:12"></i><i style="--h:70%;--i:13"></i><i style="--h:59%;--i:14"></i><i style="--h:48%;--i:15"></i><i style="--h:37%;--i:16"></i><i style="--h:87%;--i:17"></i><i style="--h:76%;--i:18"></i><i style="--h:65%;--i:19"></i><i style="--h:54%;--i:20"></i><i style="--h:43%;--i:21"></i><i style="--h:32%;--i:22"></i><i style="--h:82%;--i:23"></i><i style="--h:71%;--i:24"></i><i style="--h:60%;--i:25"></i></div><img src="assets/scenes/knob.webp" alt="" width="420" height="420" loading="lazy"><div class="clean"><i style="--h:14%;--i:0"></i><i style="--h:53%;--i:1"></i><i style="--h:85%;--i:2"></i><i style="--h:95%;--i:3"></i><i style="--h:79%;--i:4"></i><i style="--h:44%;--i:5"></i><i style="--h:25%;--i:6"></i><i style="--h:57%;--i:7"></i><i style="--h:68%;--i:8"></i><i style="--h:59%;--i:9"></i><i style="--h:38%;--i:10"></i><i style="--h:19%;--i:11"></i><i style="--h:16%;--i:12"></i><i style="--h:18%;--i:13"></i><i style="--h:33%;--i:14"></i><i style="--h:44%;--i:15"></i><i style="--h:40%;--i:16"></i><i style="--h:18%;--i:17"></i><i style="--h:43%;--i:18"></i><i style="--h:76%;--i:19"></i><i style="--h:92%;--i:20"></i><i style="--h:83%;--i:21"></i><i style="--h:50%;--i:22"></i><i style="--h:20%;--i:23"></i><i style="--h:59%;--i:24"></i><i style="--h:79%;--i:25"></i></div></div><div class="wl"><span>Офис, клавиатура, вентиляция</span><span><mark>Сделаем экспорт в CSV к пятнице</mark></span></div></div></div></div></div>
+</li>
+<li class="it c-voicegrep" id="voicegrep" data-id="voicegrep">
+<button type="button" aria-expanded="false" aria-controls="s-voicegrep"><img class="app-ic" src="assets/icons/voicegrep.svg" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">Никто не помнит, кто что обещал</span></span><small>VoiceGrep<i> · запись и расшифровка звонков</i></small></span></button>
+<div class="sol" id="s-voicegrep"><div class="in"><div class="tx"><p class="who"><img class="app-ic" src="assets/icons/voicegrep.svg" width="44" height="44" alt=""><span><b>VoiceGrep</b><small>Запись и расшифровка звонков</small></span></p><h3>Весь разговор в тексте. По именам</h3><p class="ds">Сам записывает созвон и превращает его в текст: видно, кто и что сказал. Потом спросите, что обещала Аня, и он найдёт это место в прошлых встречах. Расшифровка идёт на вашем Mac, а не в облаке.</p><p class="act"><a class="go not-win" href="https://voicegrep.com/ru/#t-install">Скачать</a><a class="site" href="https://voicegrep.com/ru/">Сайт VoiceGrep</a><span class="now on-win">Версии для Windows пока нет</span></p><p class="terms">Mac · бесплатно, нужен ключ · для вопросов нужна модель ИИ</p></div><div class="art a-voicegrep" aria-hidden="true"><div><div class="say r">Что обещала Аня?</div><div class="tr"><p class="big"><small>Аня · созвон в понедельник, 10:14</small><mark>Сделаем экспорт в CSV к пятнице</mark></p><div class="thin"><i style="--h:14%;--i:0"></i><i style="--h:53%;--i:1"></i><i style="--h:85%;--i:2"></i><i style="--h:95%;--i:3"></i><i style="--h:79%;--i:4"></i><i style="--h:44%;--i:5"></i><i style="--h:25%;--i:6"></i><i style="--h:57%;--i:7"></i><i style="--h:68%;--i:8"></i><i style="--h:59%;--i:9"></i><i style="--h:38%;--i:10"></i><i style="--h:19%;--i:11"></i><i style="--h:16%;--i:12"></i><i style="--h:18%;--i:13"></i><i style="--h:33%;--i:14"></i><i style="--h:44%;--i:15"></i><i style="--h:40%;--i:16"></i><i style="--h:18%;--i:17"></i><i style="--h:43%;--i:18"></i><i style="--h:76%;--i:19"></i><i style="--h:92%;--i:20"></i><i style="--h:83%;--i:21"></i><i style="--h:50%;--i:22"></i><i style="--h:20%;--i:23"></i><i style="--h:59%;--i:24"></i><i style="--h:79%;--i:25"></i><i style="--h:75%;--i:26"></i><i style="--h:53%;--i:27"></i><i style="--h:26%;--i:28"></i><i style="--h:20%;--i:29"></i><i style="--h:24%;--i:30"></i><i style="--h:15%;--i:31"></i><i style="--h:26%;--i:32"></i><i style="--h:30%;--i:33"></i><i style="--h:19%;--i:34"></i><i style="--h:33%;--i:35"></i><i style="--h:63%;--i:36"></i><i style="--h:83%;--i:37"></i><i style="--h:81%;--i:38"></i><i style="--h:55%;--i:39"></i><i style="--h:14%;--i:40"></i><i style="--h:57%;--i:41"></i><i style="--h:84%;--i:42"></i><i style="--h:87%;--i:43"></i><i style="--h:67%;--i:44"></i><i style="--h:35%;--i:45"></i><i style="--h:21%;--i:46"></i><i style="--h:36%;--i:47"></i><i style="--h:34%;--i:48"></i><i style="--h:21%;--i:49"></i><i style="--h:18%;--i:50"></i><i style="--h:18%;--i:51"></i><i style="--h:24%;--i:52"></i><i style="--h:48%;--i:53"></i><i style="--h:69%;--i:54"></i><i style="--h:74%;--i:55"></i><i style="--h:56%;--i:56"></i><i style="--h:19%;--i:57"></i><i style="--h:51%;--i:58"></i><i style="--h:84%;--i:59"></i><i style="--h:94%;--i:60"></i><i style="--h:78%;--i:61"></i><i style="--h:44%;--i:62"></i><i style="--h:19%;--i:63"></i></div></div></div></div></div></div>
+</li>
+<li class="it c-lotsman" id="lotsman" data-id="lotsman">
+<button type="button" aria-expanded="false" aria-controls="s-lotsman"><img class="app-ic" src="assets/icons/lotsman.svg" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">Всё раскидано: почта, чаты, Jira</span></span><small>Lotsman<i> · ИИ-помощник руководителя</i></small></span></button>
+<div class="sol" id="s-lotsman"><div class="in"><div class="tx"><p class="who"><img class="app-ic" src="assets/icons/lotsman.svg" width="44" height="44" alt=""><span><b>Lotsman</b><small>ИИ-помощник руководителя</small></span></p><h3>«Где мы по проекту?» Ответ уже собран</h3><p class="ds">Видит ваши встречи, почту, чаты, Jira и файлы, которые вы подключили. Спросите обычными словами: он найдёт ответ, посчитает и соберёт отчёт, таблицу, слайды или письмо. Отправляете его вы.</p><p class="act"><a class="go" href="https://github.com/ilyabazhenov/lotsman-releases/releases/latest">Скачать</a><a href="https://lotsman.work/">Сайт Lotsman</a></p><p class="terms">Mac и Windows · бесплатно, модель ИИ оплачивается отдельно</p></div><div class="art a-lotsman" aria-hidden="true"><div><div class="say r">Где мы по экспорту в CSV?</div><div class="w brf"><div class="chips"><span>Созвон, пн</span><span>Почта</span><span>Чат</span><span>Jira</span></div><p><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span><mark>Аня сдаст в пятницу</mark></span></p><p><span class="bx"></span><span>Дима ещё не прислал требования</span></p><p class="ask">Нужно решить: ждём его или начинаем?</p></div><div class="w let"><span>Статус.pptx<small>5 слайдов к комитету</small></span><u>Открыть</u></div></div></div></div></div>
+</li>
+</ul></div>
+<div class="gp"><h2>Код с ИИ</h2><ul>
+<li class="it c-walkship" id="walkship" data-id="walkship">
+<button type="button" aria-expanded="false" aria-controls="s-walkship"><img class="app-ic" style="padding:1.2px" src="assets/icons/walkship.webp" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">Идея пришла, а ноутбук дома</span></span><small>Walkship<i> · голосовой помощник разработчика</i></small></span></button>
+<div class="sol" id="s-walkship"><div class="in"><div class="tx"><p class="who"><img class="app-ic" style="padding:2.0px" src="assets/icons/walkship.webp" width="44" height="44" alt=""><span><b>Walkship</b><small>Голосовой помощник разработчика</small></span></p><h3>Идею обсудили на прогулке. Код уже пишется</h3><p class="ds">Обсудите идею голосом с телефона: помощник знает код вашего проекта. Скажите «оформляй», и он составит задание, а Claude Code или Codex напишет код на вашем Mac. Когда всё готово, придёт уведомление.</p><p class="act"><a class="go not-win" href="https://walkship.app/ru/#download">Скачать</a><a class="site" href="https://walkship.app/ru/">Сайт Walkship</a><span class="now on-win">Не для Windows</span></p><p class="terms">Mac и Android · бета, нужен Claude Code или Codex</p></div><div class="art a-walkship" aria-hidden="true"><div><svg class="path" viewBox="0 0 480 300" aria-hidden="true"><path d="M20 285C130 270 60 200 170 190S300 210 290 130 380 60 470 20"/></svg><div class="say">Давай ещё выбор колонок. Оформляй.</div><div class="w spec"><small>Спецификация</small><b><mark>Экспорт в CSV</mark></b><p><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Выбор колонок</span></p><p><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Кириллица без «кракозябр»</span></p></div></div></div></div></div>
+</li>
+<li class="it c-impagent" id="impagent" data-id="impagent">
+<button type="button" aria-expanded="false" aria-controls="s-impagent"><img class="app-ic" src="assets/icons/impagent.svg" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">На проверку задачи уйдёт полдня</span></span><small>ImpAgent Next<i> · ИИ-помощник команды разработки</i></small></span></button>
+<div class="sol" id="s-impagent"><div class="in"><div class="tx"><p class="who"><img class="app-ic" src="assets/icons/impagent.svg" width="44" height="44" alt=""><span><b>ImpAgent Next</b><small>ИИ-помощник команды разработки</small></span></p><h3>Дали ссылку на задачу. Получили, что сломано</h3><p class="ds">Изучит задачу из Jira, подготовит данные, пройдёт сценарии в браузере и покажет итог. Ещё разберёт упавшую сборку и поправит код. Прежде чем писать в Jira, спросит вас.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/imp-agent-next/releases/latest">Скачать</a><a class="go on-win" href="https://github.com/ilyabazhenov/imp-agent-next/releases/tag/v0.9.0-win">Скачать</a><a href="https://github.com/ilyabazhenov/imp-agent-next/releases">Что нового</a></p><p class="terms">Mac, для Windows пробная версия · бесплатно, модель ИИ отдельно</p></div><div class="art a-impagent" aria-hidden="true"><div><div class="say r">Протестируй PAY-218</div><div class="w"><div class="chips"><span>Jira</span><span>TestOps</span><span>База</span><span>Браузер</span></div><p><mark>Экспорт в CSV</mark> проверен, 3 сценария</p><p><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Файл скачивается</span></p><p><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Кириллица читается</span></p><p class="k-no"><i>!</i><span>Сумма пустая: поле переименовали</span></p><div class="two"><u>Отправить в Jira</u><span>Отклонить</span></div></div></div></div></div></div>
+</li>
+<li class="it c-productrpg" id="productrpg" data-id="productrpg">
+<button type="button" aria-expanded="false" aria-controls="s-productrpg"><img class="app-ic" src="assets/icons/productrpg.svg" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">ИИ сказал «готово». Верить?</span></span><small>ProductRPG<i> · проверка вашей программы</i></small></span></button>
+<div class="sol" id="s-productrpg"><div class="in"><div class="tx"><p class="who"><img class="app-ic" src="assets/icons/productrpg.svg" width="44" height="44" alt=""><span><b>ProductRPG</b><small>Проверка вашей программы</small></span></p><h3>ИИ сказал «готово». Проверим</h3><p class="ds">Проверяет, не утекут ли ключи, не пропадут ли данные, заметят ли тесты ошибку. На каждое «да» требует доказательство и говорит, что исправить первым. Продукт здесь герой: чем надёжнее, тем выше уровень.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/product-rpg/releases/latest/download/ProductRPG.dmg">Скачать</a><a class="site" href="https://ilyabazhenov.github.io/product-rpg/">Сайт ProductRPG</a><span class="now on-win">Версии для Windows пока нет</span></p><p class="terms">Mac · бесплатно, ранняя версия · нужен Claude Code, Codex или модель ИИ</p></div><div class="art a-productrpg" aria-hidden="true"><div><img class="fox" src="assets/scenes/rpg-fox.webp" alt="" width="725" height="735" loading="lazy"><div class="w sh"><small>Агент сказал «готово»</small><b>Пустой список даёт битый файл</b><span class="k-no"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l6.5 11.5h-13zM8 6.5v3M8 11.5h.01"/></svg>Не засчитано</span></div></div></div></div></div>
+</li>
+<li class="it c-seatkey" id="seatkey" data-id="seatkey">
+<button type="button" aria-expanded="false" aria-controls="s-seatkey"><img class="app-ic" style="padding:1.2px" src="assets/icons/seatkey.webp" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">За ИИ просят платить второй раз</span></span><small>Seatkey<i> · доступ к ИИ по вашей подписке</i></small></span></button>
+<div class="sol" id="s-seatkey"><div class="in"><div class="tx"><p class="who"><img class="app-ic" style="padding:2.0px" src="assets/icons/seatkey.webp" width="44" height="44" alt=""><span><b>Seatkey</b><small>Доступ к ИИ по вашей подписке</small></span></p><h3>Одна подписка на все программы</h3><p class="ds">Obsidian, Raycast и другие программы просят отдельный платный ключ к ИИ. Seatkey отвечает им через подписку Claude Code, Codex или Cursor, которая у вас уже есть.</p><p class="act"><a class="go not-win" href="https://seatkey.dev/#get">Попросить ключ</a><a class="site" href="https://seatkey.dev/">Сайт Seatkey</a><span class="now on-win">Не для Windows</span></p><p class="terms">Mac · ключ по запросу</p></div><div class="art a-seatkey" aria-hidden="true"><div><div class="sk"><div class="w">Obsidian</div><div class="w">Raycast</div><div class="w">Ваш скрипт</div></div><svg class="kh" viewBox="0 0 200 300" aria-hidden="true"><path d="M100 20a72 72 0 0 1 36 134l26 126H38l26-126a72 72 0 0 1 36-134Z"/></svg><div class="w ans"><small>Отвечает ваша подписка</small><b>Claude Code</b></div></div></div></div></div>
+</li>
+</ul></div>
+<div class="gp"><h2>Компьютер</h2><ul>
+<li class="it c-yakor" id="yakor" data-id="yakor">
+<button type="button" aria-expanded="false" aria-controls="s-yakor"><img class="app-ic" src="assets/icons/yakor.svg" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">Ошибка сертификата на рабочем сайте</span></span><small>Yakor<i> · сертификаты компании</i></small></span></button>
+<div class="sol" id="s-yakor"><div class="in"><div class="tx"><p class="who"><img class="app-ic" src="assets/icons/yakor.svg" width="44" height="44" alt=""><span><b>Yakor</b><small>Сертификаты компании</small></span></p><h3>Рабочие сайты снова открываются</h3><p class="ds">Сайты компании и команды вроде npm install падают с ошибкой сертификата. Yakor находит, что сломалось, и чинит одной кнопкой: браузер, npm, Java и Python. Ставит только с вашего согласия, и всё можно отменить.</p><p class="act"><a class="go" href="https://yakor.dev/ru/">Сайт Yakor</a></p><p class="terms">Mac · бесплатно · <span class="soon">скоро</span></p></div><div class="art a-yakor" aria-hidden="true"><div><div class="term"><p>$ npm install</p><p class="e">npm error SELF_SIGNED_CERT_IN_CHAIN</p><p class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Yakor добавил сертификат</p><p>$ npm install</p><p class="g">added 214 packages in 6s</p></div></div></div></div></div>
+</li>
+<li class="it c-routekeeper" id="routekeeper" data-id="routekeeper">
+<button type="button" aria-expanded="false" aria-controls="s-routekeeper"><img class="app-ic" style="padding:1.2px" src="assets/icons/routekeeper.webp" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">С прокси ломается всё остальное</span></span><small>Routekeeper<i> · прокси для отдельных программ</i></small></span></button>
+<div class="sol" id="s-routekeeper"><div class="in"><div class="tx"><p class="who"><img class="app-ic" style="padding:2.0px" src="assets/icons/routekeeper.webp" width="44" height="44" alt=""><span><b>Routekeeper</b><small>Прокси для отдельных программ</small></span></p><h3>Прокси только там, где он нужен</h3><p class="ds">Решает за каждую программу, как ей выходить в интернет: через прокси, напрямую или никак. Если прокси пропал, программа останется без сети, а не пойдёт в обход. Незнакомую можно не пускать совсем.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/routekeeper/releases/latest/download/Routekeeper.dmg">Скачать</a><a class="site" href="https://getroutekeeper.app/">Сайт Routekeeper</a><span class="now on-win">Не для Windows</span></p><p class="terms">Mac · бета, по лицензии</p></div><div class="art a-routekeeper" aria-hidden="true"><div><img class="lan" src="assets/scenes/lantern.svg" alt="" width="464" height="770" loading="lazy"><div class="rt"><p><b>GitHub</b><i class="a"></i><span>прокси</span></p><p><b>Рабочая почта</b><i class="b"></i><span>напрямую</span></p><p><b>Апдейтер</b><i class="c"></i><span>тупик</span></p></div></div></div></div></div>
+</li>
+<li class="it c-copyhome" id="copyhome" data-id="copyhome">
+<button type="button" aria-expanded="false" aria-controls="s-copyhome"><img class="app-ic" style="padding:1.2px" src="assets/icons/copyhome.webp" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">Сервер упал, а копии нет</span></span><small>CopyHome<i> · резервные копии сервера</i></small></span></button>
+<div class="sol" id="s-copyhome"><div class="in"><div class="tx"><p class="who"><img class="app-ic" style="padding:2.0px" src="assets/icons/copyhome.webp" width="44" height="44" alt=""><span><b>CopyHome</b><small>Резервные копии сервера</small></span></p><h3>Сервер упал. Копия у вас дома</h3><p class="ds">По расписанию скачивает с сервера базу данных и файлы на ваш Mac и проверяет, что каждая копия целая. Может зашифровать её и положить в облако. На сервер ничего ставить не нужно.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/copyhome/releases/latest/download/CopyHome.dmg">Скачать</a><a class="site" href="https://copyhome.app/">Сайт CopyHome</a><span class="now on-win">Не для Windows</span></p><p class="terms">Mac</p></div><div class="art a-copyhome" aria-hidden="true"><div><div class="hs"><i></i><div class="w"><p><span>База магазина</span><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>48 из 48 таблиц</span></p><p><span>Картинки товаров</span><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>1,1 ГБ</span></p><p><span><mark>Экспорт в CSV</mark></span><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>на месте</span></p></div></div></div></div></div></div>
+</li>
+<li class="it c-hopkey" id="hopkey" data-id="hopkey">
+<button type="button" aria-expanded="false" aria-controls="s-hopkey"><img class="app-ic" style="padding:1.2px" src="assets/icons/hopkey.webp" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">Ради одной ссылки открываю три окна</span></span><small>Hopkey<i> · быстрые действия с клавиатуры</i></small></span></button>
+<div class="sol" id="s-hopkey"><div class="in"><div class="tx"><p class="who"><img class="app-ic" style="padding:2.0px" src="assets/icons/hopkey.webp" width="44" height="44" alt=""><span><b>Hopkey</b><small>Быстрые действия с клавиатуры</small></span></p><h3>Дважды ⌘, и готово</h3><p class="ds">Нажмите дважды правую клавишу ⌘, и откроется маленькое окно. В нём одной клавишей можно открыть задачу по номеру, вставить готовый ответ, найти то, что копировали вчера, или выключить микрофон.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/Hopkey/releases/latest">Скачать</a><a class="site" href="https://ilyabazhenov.github.io/Hopkey/">Сайт Hopkey</a><span class="now on-win">Не для Windows</span></p><p class="terms">Mac · бесплатно</p></div><div class="art a-hopkey" aria-hidden="true"><div><img class="rab" src="assets/scenes/rabbit.webp" alt="" width="640" height="622" loading="lazy"><div class="keys3"><kbd>⌘</kbd><kbd>⌘</kbd><span>PAY-218</span><kbd>Q</kbd></div></div></div></div></div>
+</li>
+<li class="it c-sash" id="sash" data-id="sash">
+<button type="button" aria-expanded="false" aria-controls="s-sash"><img class="app-ic" src="assets/icons/sash.svg" width="26" height="26" alt=""><span class="t"><span class="xw"><span class="x">Файл на Mac, а я уже в дороге</span></span><small>Sash<i> · Mac на экране телефона</i></small></span></button>
+<div class="sol" id="s-sash"><div class="in"><div class="tx"><p class="who"><img class="app-ic" src="assets/icons/sash.svg" width="44" height="44" alt=""><span><b>Sash</b><small>Mac на экране телефона</small></span></p><h3>Mac дома. Его окна у вас в руке</h3><p class="ds">Показывает окна и рабочий стол Mac на телефоне или планшете с Android. Нажимайте пальцем, печатайте, копируйте текст в обе стороны. Работает дома и в дороге, без VPN и без аккаунта.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/sash/releases/latest">Скачать</a><a class="site" href="https://usesash.app/#ru">Сайт Sash</a><span class="now on-win">Не для Windows</span></p><p class="terms">Android и Mac · бесплатно</p></div><div class="art a-sash" aria-hidden="true"><div><div class="mac"><div class="w"><em></em><em></em><em></em><p>$ make test</p><p>412 passed</p></div></div><div class="phn"><div class="w"><p>$ make test</p><p>412 passed</p></div><span>esc</span><span>⌘</span><span>⌥</span></div></div></div></div></div>
+</li>
+</ul></div>
+<p class="cnt" aria-live="polite" data-messages="[&quot;Мешает 13. Вычеркните своё&quot;,&quot;Одной помехой меньше. Осталось 12&quot;,&quot;Двумя помехами меньше. Осталось 11&quot;,&quot;Тремя помехами меньше. Осталось 10&quot;,&quot;Четырьмя помехами меньше. Осталось 9&quot;,&quot;Пятью помехами меньше. Осталось 8&quot;,&quot;Шестью помехами меньше. Осталось 7&quot;,&quot;Семью помехами меньше. Осталось 6&quot;,&quot;Восемью помехами меньше. Осталось 5&quot;,&quot;Девятью помехами меньше. Осталось 4&quot;,&quot;Десятью помехами меньше. Осталось 3&quot;,&quot;Одиннадцатью помехами меньше. Осталось 2&quot;,&quot;Двенадцатью помехами меньше. Осталось 1&quot;,&quot;Всё вычеркнуто. Хорошего дня!&quot;]" data-before="Мешает 13" data-sample="Вот так. Теперь вычеркните своё">Мешает 13. Вычеркните своё</p>
+</div>
+</section>
+<section class="wide five" id="ecosystem">
+<h2>Один созвон от ссылки до протокола</h2>
+<p class="lead">Как четыре программы помогают на одном созвоне. VoiceGrep может узнавать встречу из OWA Widget, Lotsman берёт у него расшифровку.</p>
+<div class="deck2" role="region" aria-label="Созвон по шагам">
+<article class="pl st2x c-owawidget" style="--i:0"><div class="tx"><p class="when">Понедельник<span>9:58</span></p><p class="who"><img class="app-ic" src="assets/icons/owawidget.svg" width="44" height="44" alt=""><span><b>OWA Widget</b><small>Календарь встреч</small></span></p><h3>Созвон через две минуты. Ссылка уже здесь</h3><p class="ds">Показывает ваши встречи рядом с часами и сам находит ссылку на Zoom, Teams или Meet. Нажмите «Подключиться», и вы на созвоне.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/mac-owa-widget/releases/latest">Скачать</a><a class="site" href="https://ilyabazhenov.github.io/mac-owa-widget/ru/">Сайт OWA Widget</a><span class="now on-win">Версии для Windows пока нет</span></p><p class="terms">Mac · бесплатно · почта и подбор времени для Exchange</p></div><div class="art a-owawidget" aria-hidden="true"><div><div class="w mb"><span>Почта</span><span class="grow"></span><b class="live">Планёрка через 2 мин</b><span>Пн 9:58</span></div><div class="w pop"><small>Сегодня, понедельник</small><div class="ln on"><em>10:00</em><span><b>Планёрка</b><small>Zoom · 6 человек</small></span><u>Подключиться</u></div><div class="ln"><em>11:30</em><span><b>Ревью релиза</b><small>Teams</small></span></div><div class="ln"><em>13:00</em><span>Свободно до 15:00</span></div></div></div></div></article>
+<article class="pl st2x c-kelvin" style="--i:1"><div class="tx"><p class="when">Понедельник<span>10:14</span></p><p class="who"><img class="app-ic" src="assets/icons/kelvin.webp" width="44" height="44" alt=""><span><b>Kelvin</b><small>Микрофон без шума</small></span></p><h3>Слышно вас, а не офис</h3><p class="ds">Убирает из звонка шум вокруг, а голос делает теплее и ближе. Один раз выберите Kelvin вместо обычного микрофона в Zoom, Meet или Teams.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/kelvin/releases/latest/download/Kelvin.dmg">Скачать</a><a class="site" href="https://kelvinmic.app/" hreflang="en">Сайт Kelvin</a><span class="now on-win">Не для Windows</span></p><p class="terms">Mac · бесплатно · на английском</p></div><div class="art a-kelvin" aria-hidden="true"><div><div class="wv"><div><i style="--h:30%;--i:0"></i><i style="--h:80%;--i:1"></i><i style="--h:69%;--i:2"></i><i style="--h:58%;--i:3"></i><i style="--h:47%;--i:4"></i><i style="--h:36%;--i:5"></i><i style="--h:86%;--i:6"></i><i style="--h:75%;--i:7"></i><i style="--h:64%;--i:8"></i><i style="--h:53%;--i:9"></i><i style="--h:42%;--i:10"></i><i style="--h:31%;--i:11"></i><i style="--h:81%;--i:12"></i><i style="--h:70%;--i:13"></i><i style="--h:59%;--i:14"></i><i style="--h:48%;--i:15"></i><i style="--h:37%;--i:16"></i><i style="--h:87%;--i:17"></i><i style="--h:76%;--i:18"></i><i style="--h:65%;--i:19"></i><i style="--h:54%;--i:20"></i><i style="--h:43%;--i:21"></i><i style="--h:32%;--i:22"></i><i style="--h:82%;--i:23"></i><i style="--h:71%;--i:24"></i><i style="--h:60%;--i:25"></i></div><img src="assets/scenes/knob.webp" alt="" width="420" height="420" loading="lazy"><div class="clean"><i style="--h:14%;--i:0"></i><i style="--h:53%;--i:1"></i><i style="--h:85%;--i:2"></i><i style="--h:95%;--i:3"></i><i style="--h:79%;--i:4"></i><i style="--h:44%;--i:5"></i><i style="--h:25%;--i:6"></i><i style="--h:57%;--i:7"></i><i style="--h:68%;--i:8"></i><i style="--h:59%;--i:9"></i><i style="--h:38%;--i:10"></i><i style="--h:19%;--i:11"></i><i style="--h:16%;--i:12"></i><i style="--h:18%;--i:13"></i><i style="--h:33%;--i:14"></i><i style="--h:44%;--i:15"></i><i style="--h:40%;--i:16"></i><i style="--h:18%;--i:17"></i><i style="--h:43%;--i:18"></i><i style="--h:76%;--i:19"></i><i style="--h:92%;--i:20"></i><i style="--h:83%;--i:21"></i><i style="--h:50%;--i:22"></i><i style="--h:20%;--i:23"></i><i style="--h:59%;--i:24"></i><i style="--h:79%;--i:25"></i></div></div><div class="wl"><span>Офис, клавиатура, вентиляция</span><span><mark>Сделаем экспорт в CSV к пятнице</mark></span></div></div></div></article>
+<article class="pl st2x c-voicegrep" style="--i:2"><div class="tx"><p class="when">Понедельник<span>10:40</span></p><p class="who"><img class="app-ic" src="assets/icons/voicegrep.svg" width="44" height="44" alt=""><span><b>VoiceGrep</b><small>Запись и расшифровка звонков</small></span></p><h3>Весь разговор в тексте. По именам</h3><p class="ds">Записывает созвон и превращает его в текст: видно, кто и что сказал. Людей узнаёт по голосу. Расшифровка идёт на вашем Mac, а не в облаке.</p><p class="act"><a class="go not-win" href="https://voicegrep.com/ru/#t-install">Скачать</a><a class="site" href="https://voicegrep.com/ru/">Сайт VoiceGrep</a><span class="now on-win">Версии для Windows пока нет</span></p><p class="terms">Mac · бесплатно, нужен ключ · для вопросов нужна модель ИИ</p></div><div class="art a-voicegrep" aria-hidden="true"><div><div class="tr"><p><small>Я · 10:13</small>Успеем до конца недели?</p><p class="big"><small>Аня · узнана по голосу · 10:14</small><mark>Сделаем экспорт в CSV к пятнице</mark></p><p><small>Собеседник 3 · 10:15</small>Тогда я соберу требования.</p><div class="thin"><i style="--h:14%;--i:0"></i><i style="--h:53%;--i:1"></i><i style="--h:85%;--i:2"></i><i style="--h:95%;--i:3"></i><i style="--h:79%;--i:4"></i><i style="--h:44%;--i:5"></i><i style="--h:25%;--i:6"></i><i style="--h:57%;--i:7"></i><i style="--h:68%;--i:8"></i><i style="--h:59%;--i:9"></i><i style="--h:38%;--i:10"></i><i style="--h:19%;--i:11"></i><i style="--h:16%;--i:12"></i><i style="--h:18%;--i:13"></i><i style="--h:33%;--i:14"></i><i style="--h:44%;--i:15"></i><i style="--h:40%;--i:16"></i><i style="--h:18%;--i:17"></i><i style="--h:43%;--i:18"></i><i style="--h:76%;--i:19"></i><i style="--h:92%;--i:20"></i><i style="--h:83%;--i:21"></i><i style="--h:50%;--i:22"></i><i style="--h:20%;--i:23"></i><i style="--h:59%;--i:24"></i><i style="--h:79%;--i:25"></i><i style="--h:75%;--i:26"></i><i style="--h:53%;--i:27"></i><i style="--h:26%;--i:28"></i><i style="--h:20%;--i:29"></i><i style="--h:24%;--i:30"></i><i style="--h:15%;--i:31"></i><i style="--h:26%;--i:32"></i><i style="--h:30%;--i:33"></i><i style="--h:19%;--i:34"></i><i style="--h:33%;--i:35"></i><i style="--h:63%;--i:36"></i><i style="--h:83%;--i:37"></i><i style="--h:81%;--i:38"></i><i style="--h:55%;--i:39"></i><i style="--h:14%;--i:40"></i><i style="--h:57%;--i:41"></i><i style="--h:84%;--i:42"></i><i style="--h:87%;--i:43"></i><i style="--h:67%;--i:44"></i><i style="--h:35%;--i:45"></i><i style="--h:21%;--i:46"></i><i style="--h:36%;--i:47"></i><i style="--h:34%;--i:48"></i><i style="--h:21%;--i:49"></i><i style="--h:18%;--i:50"></i><i style="--h:18%;--i:51"></i><i style="--h:24%;--i:52"></i><i style="--h:48%;--i:53"></i><i style="--h:69%;--i:54"></i><i style="--h:74%;--i:55"></i><i style="--h:56%;--i:56"></i><i style="--h:19%;--i:57"></i><i style="--h:51%;--i:58"></i><i style="--h:84%;--i:59"></i><i style="--h:94%;--i:60"></i><i style="--h:78%;--i:61"></i><i style="--h:44%;--i:62"></i><i style="--h:19%;--i:63"></i></div></div></div></div></article>
+<article class="pl st2x c-lotsman" style="--i:3"><div class="tx"><p class="when">Понедельник<span>10:55</span></p><p class="who"><img class="app-ic" src="assets/icons/lotsman.svg" width="44" height="44" alt=""><span><b>Lotsman</b><small>ИИ-помощник руководителя</small></span></p><h3>Протокол и письмо уже готовы</h3><p class="ds">Берёт расшифровку у VoiceGrep и раскладывает разговор на решения, задачи и сроки. Письмо участникам готовит тоже он, а отправляете вы.</p><p class="act"><a class="go" href="https://github.com/ilyabazhenov/lotsman-releases/releases/latest">Скачать</a><a href="https://lotsman.work/">Сайт Lotsman</a></p><p class="terms">Mac и Windows · бесплатно, модель ИИ оплачивается отдельно</p></div><div class="art a-lotsman" aria-hidden="true"><div><div class="w doc"><small>Протокол планёрки</small><div class="td"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span><mark>Сделаем экспорт в CSV к пятнице</mark><small>Аня · срок пт</small></span></div><div class="td"><span class="bx"></span><span>Собрать требования<small>Дима · срок вт</small></span></div></div><div class="w let"><span>Письмо участникам готово</span><u>Отправить</u></div></div></div></article>
+</div>
+</section>
+<section class="wide wall w-code">
+<h2>Для тех, кто пишет код с ИИ</h2>
+<div class="gr" role="region" aria-label="Код с ИИ">
+<article class="pl c-walkship"><div class="tx"><p class="who"><img class="app-ic" style="padding:2.0px" src="assets/icons/walkship.webp" width="44" height="44" alt=""><span><b>Walkship</b><small>Голосовой помощник разработчика</small></span></p><h3>Идею обсудили на прогулке. Код уже пишется</h3><p class="ds">Обсудите идею голосом с телефона: помощник знает код вашего проекта. Скажите «оформляй», и он составит задание, а Claude Code или Codex напишет код на вашем Mac. Когда всё готово, придёт уведомление.</p><p class="act"><a class="go not-win" href="https://walkship.app/ru/#download">Скачать</a><a class="site" href="https://walkship.app/ru/">Сайт Walkship</a><span class="now on-win">Не для Windows</span></p><p class="terms">Mac и Android · бета, нужен Claude Code или Codex</p></div><div class="art a-walkship" aria-hidden="true"><div><svg class="path" viewBox="0 0 480 300" aria-hidden="true"><path d="M20 285C130 270 60 200 170 190S300 210 290 130 380 60 470 20"/></svg><div class="say">Давай ещё выбор колонок. Оформляй.</div><div class="w spec"><small>Спецификация</small><b><mark>Экспорт в CSV</mark></b><p><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Выбор колонок</span></p><p><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Кириллица без «кракозябр»</span></p></div></div></div></article>
+<article class="pl c-impagent"><div class="tx"><p class="who"><img class="app-ic" src="assets/icons/impagent.svg" width="44" height="44" alt=""><span><b>ImpAgent Next</b><small>ИИ-помощник команды разработки</small></span></p><h3>Дали ссылку на задачу. Получили, что сломано</h3><p class="ds">Изучит задачу из Jira, подготовит данные, пройдёт сценарии в браузере и покажет итог. Ещё разберёт упавшую сборку и поправит код. Прежде чем писать в Jira, спросит вас.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/imp-agent-next/releases/latest">Скачать</a><a class="go on-win" href="https://github.com/ilyabazhenov/imp-agent-next/releases/tag/v0.9.0-win">Скачать</a><a href="https://github.com/ilyabazhenov/imp-agent-next/releases">Что нового</a></p><p class="terms">Mac, для Windows пробная версия · бесплатно, модель ИИ отдельно</p></div><div class="art a-impagent" aria-hidden="true"><div><div class="say r">Протестируй PAY-218</div><div class="w"><div class="chips"><span>Jira</span><span>TestOps</span><span>База</span><span>Браузер</span></div><p><mark>Экспорт в CSV</mark> проверен, 3 сценария</p><p><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Файл скачивается</span></p><p><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Кириллица читается</span></p><p class="k-no"><i>!</i><span>Сумма пустая: поле переименовали</span></p><div class="two"><u>Отправить в Jira</u><span>Отклонить</span></div></div></div></div></article>
+<article class="pl c-productrpg"><div class="tx"><p class="who"><img class="app-ic" src="assets/icons/productrpg.svg" width="44" height="44" alt=""><span><b>ProductRPG</b><small>Проверка вашей программы</small></span></p><h3>ИИ сказал «готово». Проверим</h3><p class="ds">Проверяет, не утекут ли ключи, не пропадут ли данные, заметят ли тесты ошибку. На каждое «да» требует доказательство и говорит, что исправить первым. Продукт здесь герой: чем надёжнее, тем выше уровень.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/product-rpg/releases/latest/download/ProductRPG.dmg">Скачать</a><a class="site" href="https://ilyabazhenov.github.io/product-rpg/">Сайт ProductRPG</a><span class="now on-win">Версии для Windows пока нет</span></p><p class="terms">Mac · бесплатно, ранняя версия · нужен Claude Code, Codex или модель ИИ</p></div><div class="art a-productrpg" aria-hidden="true"><div><img class="fox" src="assets/scenes/rpg-fox.webp" alt="" width="725" height="735" loading="lazy"><div class="w sh"><small>Агент сказал «готово»</small><b>Пустой список даёт битый файл</b><span class="k-no"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l6.5 11.5h-13zM8 6.5v3M8 11.5h.01"/></svg>Не засчитано</span></div></div></div></article>
+<article class="pl c-seatkey"><div class="tx"><p class="who"><img class="app-ic" style="padding:2.0px" src="assets/icons/seatkey.webp" width="44" height="44" alt=""><span><b>Seatkey</b><small>Доступ к ИИ по вашей подписке</small></span></p><h3>Одна подписка на все программы</h3><p class="ds">Obsidian, Raycast и другие программы просят отдельный платный ключ к ИИ. Seatkey отвечает им через подписку Claude Code, Codex или Cursor, которая у вас уже есть.</p><p class="act"><a class="go not-win" href="https://seatkey.dev/#get">Попросить ключ</a><a class="site" href="https://seatkey.dev/">Сайт Seatkey</a><span class="now on-win">Не для Windows</span></p><p class="terms">Mac · ключ по запросу</p></div><div class="art a-seatkey" aria-hidden="true"><div><div class="sk"><div class="w">Obsidian</div><div class="w">Raycast</div><div class="w">Ваш скрипт</div></div><svg class="kh" viewBox="0 0 200 300" aria-hidden="true"><path d="M100 20a72 72 0 0 1 36 134l26 126H38l26-126a72 72 0 0 1 36-134Z"/></svg><div class="w ans"><small>Отвечает ваша подписка</small><b>Claude Code</b></div></div></div></article>
+</div>
+</section>
+<section class="wide wall w-mac">
+<h2>Чтобы компьютер не мешал</h2>
+<div class="gr" role="region" aria-label="Компьютер">
+<article class="pl c-yakor"><div class="tx"><p class="who"><img class="app-ic" src="assets/icons/yakor.svg" width="44" height="44" alt=""><span><b>Yakor</b><small>Сертификаты компании</small></span></p><h3>Рабочие сайты снова открываются</h3><p class="ds">Сайты компании и команды вроде npm install падают с ошибкой сертификата. Yakor находит, что сломалось, и чинит одной кнопкой: браузер, npm, Java и Python. Ставит только с вашего согласия, и всё можно отменить.</p><p class="act"><a class="go" href="https://yakor.dev/ru/">Сайт Yakor</a></p><p class="terms">Mac · бесплатно · <span class="soon">скоро</span></p></div><div class="art a-yakor" aria-hidden="true"><div><div class="term"><p>$ npm install</p><p class="e">npm error SELF_SIGNED_CERT_IN_CHAIN</p><p class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Yakor добавил сертификат</p><p>$ npm install</p><p class="g">added 214 packages in 6s</p></div></div></div></article>
+<article class="pl c-routekeeper"><div class="tx"><p class="who"><img class="app-ic" style="padding:2.0px" src="assets/icons/routekeeper.webp" width="44" height="44" alt=""><span><b>Routekeeper</b><small>Прокси для отдельных программ</small></span></p><h3>Прокси только там, где он нужен</h3><p class="ds">Решает за каждую программу, как ей выходить в интернет: через прокси, напрямую или никак. Если прокси пропал, программа останется без сети, а не пойдёт в обход. Незнакомую можно не пускать совсем.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/routekeeper/releases/latest/download/Routekeeper.dmg">Скачать</a><a class="site" href="https://getroutekeeper.app/">Сайт Routekeeper</a><span class="now on-win">Не для Windows</span></p><p class="terms">Mac · бета, по лицензии</p></div><div class="art a-routekeeper" aria-hidden="true"><div><img class="lan" src="assets/scenes/lantern.svg" alt="" width="464" height="770" loading="lazy"><div class="rt"><p><b>GitHub</b><i class="a"></i><span>прокси</span></p><p><b>Рабочая почта</b><i class="b"></i><span>напрямую</span></p><p><b>Апдейтер</b><i class="c"></i><span>тупик</span></p></div></div></div></article>
+<article class="pl c-copyhome"><div class="tx"><p class="who"><img class="app-ic" style="padding:2.0px" src="assets/icons/copyhome.webp" width="44" height="44" alt=""><span><b>CopyHome</b><small>Резервные копии сервера</small></span></p><h3>Сервер упал. Копия у вас дома</h3><p class="ds">По расписанию скачивает с сервера базу данных и файлы на ваш Mac и проверяет, что каждая копия целая. Может зашифровать её и положить в облако. На сервер ничего ставить не нужно.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/copyhome/releases/latest/download/CopyHome.dmg">Скачать</a><a class="site" href="https://copyhome.app/">Сайт CopyHome</a><span class="now on-win">Не для Windows</span></p><p class="terms">Mac</p></div><div class="art a-copyhome" aria-hidden="true"><div><div class="hs"><i></i><div class="w"><p><span>База магазина</span><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>48 из 48 таблиц</span></p><p><span>Картинки товаров</span><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>1,1 ГБ</span></p><p><span><mark>Экспорт в CSV</mark></span><span class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>на месте</span></p></div></div></div></div></article>
+<article class="pl c-hopkey"><div class="tx"><p class="who"><img class="app-ic" style="padding:2.0px" src="assets/icons/hopkey.webp" width="44" height="44" alt=""><span><b>Hopkey</b><small>Быстрые действия с клавиатуры</small></span></p><h3>Дважды ⌘, и готово</h3><p class="ds">Нажмите дважды правую клавишу ⌘, и откроется маленькое окно. В нём одной клавишей можно открыть задачу по номеру, вставить готовый ответ, найти то, что копировали вчера, или выключить микрофон.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/Hopkey/releases/latest">Скачать</a><a class="site" href="https://ilyabazhenov.github.io/Hopkey/">Сайт Hopkey</a><span class="now on-win">Не для Windows</span></p><p class="terms">Mac · бесплатно</p></div><div class="art a-hopkey" aria-hidden="true"><div><img class="rab" src="assets/scenes/rabbit.webp" alt="" width="640" height="622" loading="lazy"><div class="keys3"><kbd>⌘</kbd><kbd>⌘</kbd><span>PAY-218</span><kbd>Q</kbd></div></div></div></article>
+<article class="pl c-sash"><div class="tx"><p class="who"><img class="app-ic" src="assets/icons/sash.svg" width="44" height="44" alt=""><span><b>Sash</b><small>Mac на экране телефона</small></span></p><h3>Mac дома. Его окна у вас в руке</h3><p class="ds">Показывает окна и рабочий стол Mac на телефоне или планшете с Android. Нажимайте пальцем, печатайте, копируйте текст в обе стороны. Работает дома и в дороге, без VPN и без аккаунта.</p><p class="act"><a class="go not-win" href="https://github.com/ilyabazhenov/sash/releases/latest">Скачать</a><a class="site" href="https://usesash.app/#ru">Сайт Sash</a><span class="now on-win">Не для Windows</span></p><p class="terms">Android и Mac · бесплатно</p></div><div class="art a-sash" aria-hidden="true"><div><div class="mac"><div class="w"><em></em><em></em><em></em><p>$ make test</p><p>412 passed</p></div></div><div class="phn"><div class="w"><p>$ make test</p><p>412 passed</p></div><span>esc</span><span>⌘</span><span>⌥</span></div></div></div></article>
+</div>
+</section>
+<section class="wide me" id="contact"><div class="mec"><div><h2>Что‑то сломалось или непонятно?</h2><p>Напишите, разберёмся. Программы делает Илья Баженов.</p></div><p class="act"><a class="go" href="https://github.com/ilyabazhenov/websystems.pro/issues/new">Написать на GitHub</a></p></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2015–2026 websystems.pro · Илья Баженов</span>
-    <span class="mono">сделано на Mac</span>
-  </div>
-</footer>
-
-<script src="assets/site.js"></script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "255b5210902646ffb4c23b1423dbd870"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="assets/hub.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "255b5210902646ffb4c23b1423dbd870"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
