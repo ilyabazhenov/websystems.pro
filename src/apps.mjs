@@ -7,7 +7,8 @@
 // fix, text решение и объяснение простыми словами
 // terms     системы и условия; номеров версий здесь не пишем
 // site      сайт по языкам; siteLang: язык сайта, если он один на всех
-// get       откуда скачать: mac и win. Вышла версия для Windows, значит дописать win и поправить terms
+// get       откуда скачать: mac и win. Есть на сайте раздел с установкой, значит ведём в него: там кнопка и шаги.
+//           Вышла версия для Windows, значит дописать win и поправить terms
 // winLater  версия для Windows задумана: гостю с Windows пишем «пока нет», а не «не для Windows»
 // call      тексты для истории одного созвона: там каждая программа делает одно дело
 const gh = (repo, tail = 'releases/latest') => `https://github.com/ilyabazhenov/${repo}/${tail}`;
@@ -25,7 +26,7 @@ export const APPS = {
     },
     terms: { ru: 'Mac · бесплатно · почта и подбор времени для Exchange', en: 'Mac · free · email and finding a free slot need Exchange' },
     site: { ru: 'https://ilyabazhenov.github.io/mac-owa-widget/ru/', en: 'https://ilyabazhenov.github.io/mac-owa-widget/' },
-    get: { mac: gh('mac-owa-widget') }, winLater: true,
+    get: { mac: { ru: 'https://ilyabazhenov.github.io/mac-owa-widget/ru/#install', en: 'https://ilyabazhenov.github.io/mac-owa-widget/#install' } }, winLater: true,
     call: {
       time: '9:58',
       what: { ru: 'Календарь встреч', en: 'Meeting calendar' },
@@ -59,7 +60,7 @@ export const APPS = {
       ru: 'Сам записывает созвон и превращает его в текст: видно, кто и что сказал. Потом спросите, что обещала Аня, и он найдёт это место в прошлых встречах. Расшифровка идёт на вашем Mac, а не в облаке.',
       en: 'Records the call by itself and turns it into text, so you can see who said what. Later, ask what Anna promised and it finds the moment in past meetings. Transcription runs on your Mac, not in the cloud.',
     },
-    terms: { ru: 'Mac · бесплатно, нужен ключ · для вопросов нужна модель ИИ', en: 'Mac · free, needs a key · questions need an AI model · interface in Russian' },
+    terms: { ru: 'Mac · бесплатно, ключ по запросу · для вопросов нужна модель ИИ', en: 'Mac · free, key on request · questions need an AI model · interface in Russian' },
     site: { ru: 'https://voicegrep.com/ru/', en: 'https://voicegrep.com/' },
     // releases/latest в его репозитории отдаёт модели, а не программу: ведём в раздел установки
     get: { mac: { ru: 'https://voicegrep.com/ru/#t-install', en: 'https://voicegrep.com/#t-install' } }, winLater: true,
@@ -82,7 +83,7 @@ export const APPS = {
     },
     terms: { ru: 'Mac и Windows · бесплатно, модель ИИ оплачивается отдельно', en: 'Mac and Windows · free, you pay for the AI model separately · interface in Russian' },
     site: same('https://lotsman.work/'), siteLang: 'ru',
-    get: { mac: gh('lotsman-releases'), win: gh('lotsman-releases') },
+    get: { mac: 'https://lotsman.work/#start', win: 'https://lotsman.work/#start' },
     call: {
       time: '10:55',
       fix: { ru: 'Протокол и письмо уже готовы', en: 'The minutes and the email are ready' },
@@ -195,7 +196,7 @@ export const APPS = {
     },
     terms: { ru: 'Mac · бесплатно', en: 'Mac · free' },
     site: { ru: 'https://ilyabazhenov.github.io/Hopkey/', en: 'https://ilyabazhenov.github.io/Hopkey/en/' },
-    get: { mac: gh('Hopkey') },
+    get: { mac: { ru: 'https://ilyabazhenov.github.io/Hopkey/#download', en: 'https://ilyabazhenov.github.io/Hopkey/en/#download' } },
   },
   sash: {
     name: 'Sash', icon: 'sash.svg', category: 'UtilitiesApplication', os: ['Android', 'macOS'], free: true,

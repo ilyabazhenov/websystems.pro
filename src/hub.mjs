@@ -43,8 +43,7 @@ function pageParts(lang, root) {
   const art = scenes(t, root);
   // у старых иконок нет полей по сетке macOS, у новых есть: выравниваем видимый размер
   const appIcon = (id, size) => `<img class="app-ic"${APPS[id].pad ? ` style="padding:${(size * 0.045).toFixed(1)}px"` : ''} src="${root}assets/icons/${APPS[id].icon}" width="${size}" height="${size}" alt="">`;
-  const soon = `<span class="soon">${t({ ru: 'скоро', en: 'coming soon' })}</span>`;
-  const terms = (id) => t(APPS[id].terms) + (APPS[id].soon ? ` · ${soon}` : '');
+  const terms = (id) => (APPS[id].soon ? `<b>${t({ ru: 'Скоро выйдет', en: 'Coming soon' })}</b> · ` : '') + t(APPS[id].terms);
   const go = (href, label, cls = '', attrs = '') => `<a class="go${cls}" href="${href}"${attrs}>${label}</a>`;
 
   function actions(id) {
@@ -54,10 +53,14 @@ function pageParts(lang, root) {
     const second = l.site ? `<a href="${l.site}"${hl}>${siteLabel}</a>` : `<a href="${l.news}"${hl}>${t({ ru: 'Что нового', en: 'What’s new' })}</a>`;
     const label = t(a.getLabel ?? { ru: 'Скачать', en: 'Download' });
     if (!l.mac) return go(l.site, siteLabel, '', hl);
-    if (l.win === l.mac) return go(l.mac, label) + second;
-    if (l.win) return go(l.mac, label, ' not-win') + go(l.win, label, ' on-win') + second;
+    // на телефоне программу для Mac не поставить: вместо файла главной становится ссылка на сайт
+    const away = l.site && !a.getLabel && !a.os.includes('Android');
+    const hide = away ? ' not-phone' : '';
+    const site = (main) => `<a class="site${main}" href="${l.site}"${hl}>${siteLabel}</a>`;
+    if (l.win === l.mac) return go(l.mac, label, hide) + site(away ? ' main-phone' : '');
+    if (l.win) return go(l.mac, label, ` not-win${hide}`) + go(l.win, label, ` on-win${hide}`) + second;
     const none = a.winLater ? { ru: 'Версии для Windows пока нет', en: 'No Windows version yet' } : { ru: 'Не для Windows', en: 'Not for Windows' };
-    return `${go(l.mac, label, ' not-win')}<a class="site" href="${l.site}"${hl}>${siteLabel}</a><span class="now on-win">${t(none)}</span>`;
+    return `${go(l.mac, label, ` not-win${hide}`)}${site(` main-win${away ? ' main-phone' : ''}`)}<span class="now on-win">${t(none)}</span>`;
   }
   const words = (id, over = {}) => {
     const a = APPS[id];
@@ -128,6 +131,7 @@ export function hub(lang) {
   const og = [['og:title', ogTitle], ['og:description', description], ['og:type', 'website'], ['og:url', page], ['og:site_name', 'websystems.pro'], ['og:locale', lang === 'ru' ? 'ru_RU' : 'en_US'], ['og:locale:alternate', lang === 'ru' ? 'en_US' : 'ru_RU'], ['og:image', ogImage], ['og:image:width', '1200'], ['og:image:height', '630'], ['og:image:alt', ogTitle]];
   const extra = `${alternates.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${h}">`).join('\n')}\n${og.map(([p, c]) => `<meta property="${p}" content="${esc(c)}">`).join('\n')}\n<meta name="twitter:card" content="summary_large_image">\n`;
 
+  const forWindows = ORDER.filter((id) => APPS[id].get?.win).map((id) => APPS[id].name);
   const row = (id) => `<li class="it c-${id}" id="${id}" data-id="${id}">
 <button type="button" aria-expanded="false" aria-controls="s-${id}">${appIcon(id, 26)}<span class="t"><span class="xw"><span class="x">${t(APPS[id].pain)}</span></span><small>${APPS[id].name}<i> · ${lower(t(APPS[id].what))}</i></small></span></button>
 <div class="sol" id="s-${id}"><div class="in"><div class="tx">${words(id)}</div>${scene(id)}</div></div>
@@ -139,7 +143,7 @@ export function hub(lang) {
   };
   const { messages, before, sample } = counterTexts(lang);
 
-  return `${head({ lang, root, title, description, canonical: page, extra })}<script>document.documentElement.classList.add('js'); if (/Windows/.test(navigator.userAgent)) document.documentElement.classList.add('win');</script>
+  return `${head({ lang, root, title, description, canonical: page, extra })}<script>document.documentElement.classList.add('js'); { const ua = navigator.userAgent, os = /Windows/.test(ua) ? 'win' : /Android|iPhone|iPod/.test(ua) ? 'phone' : ''; if (os) document.documentElement.classList.add(os); }</script>
 ${jsonLd(lang, page, title, description)}</head>
 <body>
 <main class="p">
@@ -148,7 +152,7 @@ ${jsonLd(lang, page, title, description)}</head>
 <header class="ph"><a class="brand" href="./"><img src="${root}assets/favicon.svg" width="34" height="34" alt="">websystems.pro</a><nav aria-label="${t({ ru: 'Язык и ссылки', en: 'Language and links' })}"><a href="${lang === 'ru' ? './' : '../'}" lang="ru" hreflang="ru"${lang === 'ru' ? ' aria-current="page"' : ''}>RU</a><a href="${lang === 'ru' ? 'en/' : './'}" lang="en" hreflang="en"${lang === 'en' ? ' aria-current="page"' : ''}>EN</a><a href="${GITHUB}">GitHub</a></nav></header>
 <div class="lc">
 <h1>${t({ ru: 'Вычеркните, что мешает', en: 'Cross out what bugs you' })}</h1>
-<p class="lead">${t({ ru: `${TOTAL} программ для Mac, часть и для Windows. По одной на помеху.`, en: `${TOTAL} apps for Mac, some for Windows too. One for each annoyance.` })}</p>
+<p class="lead"><span class="not-win">${t({ ru: `${TOTAL} программ для Mac, часть и для Windows.`, en: `${TOTAL} apps for Mac, some for Windows too.` })}</span><span class="on-win">${t({ ru: `Для Windows есть ${forWindows.join(' и ')}, остальные для Mac.`, en: `${forWindows.join(' and ')} run on Windows, the rest on Mac.` })}</span> ${t({ ru: 'Нажмите на помеху и увидите решение.', en: 'Pick one and see the fix.' })}</p>
 ${GROUPS.map((g) => `<div class="gp"><h2>${t(g.name)}</h2><ul>\n${g.apps.map(row).join('\n')}\n</ul></div>`).join('\n')}
 <p class="cnt" aria-live="polite" data-messages="${esc(JSON.stringify(messages))}" data-before="${esc(before)}" data-sample="${esc(sample)}">${messages[0]}</p>
 </div>
