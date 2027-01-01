@@ -160,7 +160,7 @@ export const APPS = {
     site: { ru: 'https://yakor.dev/ru/', en: 'https://yakor.dev/' },
   },
   routekeeper: {
-    name: 'Routekeeper', icon: 'routekeeper.webp', pad: true, category: 'UtilitiesApplication', os: ['macOS'],
+    name: 'Routekeeper', icon: 'routekeeper.svg', category: 'UtilitiesApplication', os: ['macOS'],
     what: { ru: 'Прокси для отдельных программ', en: 'A proxy for the apps you choose' },
     pain: { ru: 'С прокси ломается всё остальное', en: 'The proxy breaks other apps' },
     fix: { ru: 'Прокси только там, где он нужен', en: 'A proxy only where you need it' },
