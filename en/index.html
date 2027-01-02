@@ -336,8 +336,24 @@
 <header class="ph"><a class="brand" href="./"><img src="../assets/favicon.svg" width="34" height="34" alt="">websystems.pro</a><nav aria-label="Language and links"><a href="../" lang="ru" hreflang="ru">RU</a><a href="./" lang="en" hreflang="en" aria-current="page">EN</a><a href="https://github.com/ilyabazhenov">GitHub</a></nav></header>
 <h1>Let nothing get in the way of work</h1>
 <p class="lead">13 apps for meetings, coding with AI and a tidy computer. <span>All of them run on Mac. Lotsman and ImpAgent Next also run on Windows, with OWA Widget and VoiceGrep on the way.</span></p>
+<div class="send" data-url="https://websystems.pro/en/" data-done="Link copied" hidden><button type="button"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5M5 4.5l3-3 3 3M5.75 6.75H3.5v7h9v-7h-2.25"/></svg>Send yourself the link</button><span role="status"></span></div>
+<script>
+(() => {
+  document.addEventListener('touchstart', () => {}, { passive: true });
+  const box = document.querySelector('.send'), [button, status] = box.children, { url, done } = box.dataset;
+  box.hidden = !matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(url); status.textContent = done; } catch { status.textContent = url; }
+  };
+  button.addEventListener('click', () => {
+    if (!navigator.share) return copy();
+    navigator.share({ title: 'websystems.pro', url }).catch((e) => /^(Abort|InvalidState)Error$/.test(e.name) || copy());
+  });
+})();
+</script>
+<nav class="topics" aria-label="Topics"><a href="#day">Workday</a><a href="#code">Code with AI</a><a href="#mac">A tidy computer</a></nav>
 </div>
-<section class="wide set">
+<section class="wide set" id="day">
 <h2>Workday</h2>
 <ul class="mosaic">
 <li class="tile big c-lotsman" id="lotsman"><a href="https://lotsman.work/" hreflang="ru"><div class="art a-lotsman" aria-hidden="true"><p class="say">Where are we on the new site?</p><div class="w"><div class="chips"><span>Call, Mon</span><span>Mail</span><span>Chat</span><span>Jira</span></div><p class="td"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>The designs are ready</span></p><p class="td"><span class="bx"></span><span><mark>Anna sends the copy by Friday</mark></span></p></div></div><div class="who"><img class="app-ic" src="../assets/icons/lotsman.svg" width="44" height="44" alt=""><div><b>Lotsman</b><small>AI assistant for managers, Russian interface<span class="os"><i> · </i>Mac and Windows</span></small></div></div><h3>“Where are we on this?” The answer is ready</h3><p class="ds">Sees the meetings, mail, chats and Jira you have connected. Finds the answer, puts together a report or an email. You send it.</p><div class="foot"><span class="to">Lotsman site<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span><span class="pay"><b>Free</b>, you pay for the AI model separately</span></div></a></li>
@@ -346,7 +362,7 @@
 <li class="tile small half c-voicegrep" id="voicegrep"><a href="https://voicegrep.com/"><div class="art a-voicegrep" aria-hidden="true"><p><small>Anna · Monday, 10:14</small><mark>I’ll send the copy by Friday</mark></p><div class="thin"><i style="--h:14%;--i:0"></i><i style="--h:53%;--i:1"></i><i style="--h:85%;--i:2"></i><i style="--h:95%;--i:3"></i><i style="--h:79%;--i:4"></i><i style="--h:44%;--i:5"></i><i style="--h:25%;--i:6"></i><i style="--h:57%;--i:7"></i><i style="--h:68%;--i:8"></i><i style="--h:59%;--i:9"></i><i style="--h:38%;--i:10"></i><i style="--h:19%;--i:11"></i><i style="--h:16%;--i:12"></i><i style="--h:18%;--i:13"></i><i style="--h:33%;--i:14"></i><i style="--h:44%;--i:15"></i><i style="--h:40%;--i:16"></i><i style="--h:18%;--i:17"></i><i style="--h:43%;--i:18"></i><i style="--h:76%;--i:19"></i><i style="--h:92%;--i:20"></i><i style="--h:83%;--i:21"></i><i style="--h:50%;--i:22"></i><i style="--h:20%;--i:23"></i><i style="--h:59%;--i:24"></i><i style="--h:79%;--i:25"></i><i style="--h:75%;--i:26"></i><i style="--h:53%;--i:27"></i><i style="--h:26%;--i:28"></i><i style="--h:20%;--i:29"></i><i style="--h:24%;--i:30"></i><i style="--h:15%;--i:31"></i><i style="--h:26%;--i:32"></i><i style="--h:30%;--i:33"></i><i style="--h:19%;--i:34"></i><i style="--h:33%;--i:35"></i><i style="--h:63%;--i:36"></i><i style="--h:83%;--i:37"></i><i style="--h:81%;--i:38"></i><i style="--h:55%;--i:39"></i><i style="--h:14%;--i:40"></i><i style="--h:57%;--i:41"></i><i style="--h:84%;--i:42"></i></div></div><div class="cap"><img class="app-ic" src="../assets/icons/voicegrep.svg" width="40" height="40" alt=""><div><h3>The whole call as text: who said what</h3><p class="what"><b>VoiceGrep</b> call recording and transcripts, Russian interface</p><div class="foot"><span class="to">Site<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span><span class="pay">Free, key on request</span></div></div></div></a></li>
 </ul>
 </section>
-<section class="wide set flip">
+<section class="wide set flip" id="code">
 <h2>Code with AI</h2>
 <ul class="mosaic">
 <li class="tile big c-impagent" id="impagent"><a href="https://github.com/ilyabazhenov/imp-agent-next/releases" hreflang="ru"><div class="art a-impagent" aria-hidden="true"><p class="say">Test ticket PAY-218</p><div class="w"><div class="chips"><span>Jira</span><span>TestOps</span><span>Database</span><span>Browser</span></div><p><mark>CSV export</mark> tested, 3 scenarios</p><p class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Accents are readable</p><p class="k-no"><i>!</i>Amount is empty: the field was renamed</p></div></div><div class="who"><img class="app-ic" src="../assets/icons/impagent.svg" width="44" height="44" alt=""><div><b>ImpAgent Next</b><small>AI assistant for dev teams, Russian interface<span class="os"><i> · </i>Mac, Windows (early build)</span></small></div></div><h3>Give it a ticket link. It finds what’s broken</h3><p class="ds">Reads the Jira ticket, runs the scenarios in a browser and shows the result. Before writing to Jira, it asks you.</p><div class="foot"><span class="to">GitHub page<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span><span class="pay"><b>Free</b>, you pay for the AI model separately</span></div></a></li>
@@ -355,7 +371,7 @@
 <li class="tile long c-seatkey" id="seatkey"><a href="https://seatkey.dev/en/"><div class="art a-seatkey" aria-hidden="true"><ul><li>Obsidian</li><li>Raycast</li><li>Your script</li></ul><svg class="lines" viewBox="0 0 80 120" preserveAspectRatio="none"><path d="M0 18C50 18 30 60 80 60M0 60H80M0 102C50 102 30 60 80 60"/></svg><svg class="kh" viewBox="0 0 200 300"><path d="M100 20a72 72 0 0 1 36 134l26 126H38l26-126a72 72 0 0 1 36-134Z"/></svg><svg class="lines one" viewBox="0 0 80 120" preserveAspectRatio="none"><path d="M0 60H80"/></svg><p class="sub"><small>Your subscription</small><b>Claude Code</b></p></div><div class="cap"><img class="app-ic" style="padding:1.8px" src="../assets/icons/seatkey.webp" width="40" height="40" alt=""><div><h3>No need to pay for AI twice</h3><p class="what"><b>Seatkey</b> AI access through your subscription, Russian interface</p><div class="foot"><span class="to">Site<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span><span class="pay">Key on request</span></div></div></div></a></li>
 </ul>
 </section>
-<section class="wide set">
+<section class="wide set" id="mac">
 <h2>A tidy computer</h2>
 <ul class="mosaic">
 <li class="tile third half c-hopkey" id="hopkey"><a href="https://ilyabazhenov.github.io/Hopkey/en/"><div class="art a-hopkey" aria-hidden="true"><img src="../assets/scenes/rabbit.webp" alt="" width="640" height="622" loading="lazy"><p><kbd>⌘</kbd><kbd>⌘</kbd></p></div><div class="cap"><img class="app-ic" style="padding:1.8px" src="../assets/icons/hopkey.webp" width="40" height="40" alt=""><div><h3>Tap ⌘ twice, and it’s all at hand</h3><p class="what"><b>Hopkey</b> quick actions from the keyboard</p><div class="foot"><span class="to">Site<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span><span class="pay">Free</span></div></div></div></a></li>

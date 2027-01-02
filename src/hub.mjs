@@ -85,6 +85,25 @@ function jsonLd(lang, page, title, description) {
 export const ADDRESS = { ru: `${ORIGIN}/`, en: `${ORIGIN}/en/` };
 const alternates = [['ru', ADDRESS.ru], ['en', ADDRESS.en], ['x-default', ADDRESS.en]];
 
+// Программы ставят на компьютер, а ссылку часто открывают на телефоне: даём переслать её себе.
+// Кнопку видно только там, где нет мыши. Если браузер не умеет «Поделиться» (окна внутри приложений), копируем ссылку,
+// а если и это нельзя, показываем адрес, чтобы его выделили. AbortError: человек сам закрыл меню; InvalidStateError: меню уже открыто.
+// Пустой touchstart нужен Safari на iPhone: без него плитки не отзываются на касание (:active).
+const SEND = `<script>
+(() => {
+  document.addEventListener('touchstart', () => {}, { passive: true });
+  const box = document.querySelector('.send'), [button, status] = box.children, { url, done } = box.dataset;
+  box.hidden = !matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(url); status.textContent = done; } catch { status.textContent = url; }
+  };
+  button.addEventListener('click', () => {
+    if (!navigator.share) return copy();
+    navigator.share({ title: 'websystems.pro', url }).catch((e) => /^(Abort|InvalidState)Error$/.test(e.name) || copy());
+  });
+})();
+</script>`;
+
 export function hub(lang) {
   const root = lang === 'ru' ? '' : '../';
   const { t } = tools(lang);
@@ -127,8 +146,11 @@ export function hub(lang) {
 <header class="ph"><a class="brand" href="./"><img src="${root}assets/favicon.svg" width="34" height="34" alt="">websystems.pro</a><nav aria-label="${t({ ru: 'Язык и ссылки', en: 'Language and links' })}"><a href="${lang === 'ru' ? './' : '../'}" lang="ru" hreflang="ru"${lang === 'ru' ? ' aria-current="page"' : ''}>RU</a><a href="${lang === 'ru' ? 'en/' : './'}" lang="en" hreflang="en"${lang === 'en' ? ' aria-current="page"' : ''}>EN</a><a href="${GITHUB}">GitHub</a></nav></header>
 <h1>${slogan}</h1>
 <p class="lead">${t({ ru: `${TOTAL} программ для созвонов, кода с ИИ и порядка в компьютере.`, en: `${TOTAL} apps for meetings, coding with AI and a tidy computer.` })} <span>${systems(lang)}</span></p>
+<div class="send" data-url="${page}" data-done="${t({ ru: 'Ссылка скопирована', en: 'Link copied' })}" hidden><button type="button">${icon('share')}${t({ ru: 'Отправить ссылку себе', en: 'Send yourself the link' })}</button><span role="status"></span></div>
+${SEND}
+<nav class="topics" aria-label="${t({ ru: 'Темы', en: 'Topics' })}">${GROUPS.map((g) => `<a href="#${g.id}">${t(g.name)}</a>`).join('')}</nav>
 </div>
-${GROUPS.map((g) => `<section class="wide set${g.flip ? ' flip' : ''}">
+${GROUPS.map((g) => `<section class="wide set${g.flip ? ' flip' : ''}" id="${g.id}">
 <h2>${t(g.name)}</h2>
 <ul class="mosaic">
 ${g.apps.map(tile).join('\n')}

@@ -337,8 +337,24 @@
 <header class="ph"><a class="brand" href="./"><img src="assets/favicon.svg" width="34" height="34" alt="">websystems.pro</a><nav aria-label="Язык и ссылки"><a href="./" lang="ru" hreflang="ru" aria-current="page">RU</a><a href="en/" lang="en" hreflang="en">EN</a><a href="https://github.com/ilyabazhenov">GitHub</a></nav></header>
 <h1>Пусть работе ничего не мешает</h1>
 <p class="lead">13 программ для созвонов, кода с ИИ и порядка в компьютере. <span>Все для Mac. Для Windows есть Lotsman и ImpAgent Next, готовятся OWA Widget и VoiceGrep.</span></p>
+<div class="send" data-url="https://websystems.pro/" data-done="Ссылка скопирована" hidden><button type="button"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5M5 4.5l3-3 3 3M5.75 6.75H3.5v7h9v-7h-2.25"/></svg>Отправить ссылку себе</button><span role="status"></span></div>
+<script>
+(() => {
+  document.addEventListener('touchstart', () => {}, { passive: true });
+  const box = document.querySelector('.send'), [button, status] = box.children, { url, done } = box.dataset;
+  box.hidden = !matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(url); status.textContent = done; } catch { status.textContent = url; }
+  };
+  button.addEventListener('click', () => {
+    if (!navigator.share) return copy();
+    navigator.share({ title: 'websystems.pro', url }).catch((e) => /^(Abort|InvalidState)Error$/.test(e.name) || copy());
+  });
+})();
+</script>
+<nav class="topics" aria-label="Темы"><a href="#day">Рабочий день</a><a href="#code">Код с ИИ</a><a href="#mac">Порядок в компьютере</a></nav>
 </div>
-<section class="wide set">
+<section class="wide set" id="day">
 <h2>Рабочий день</h2>
 <ul class="mosaic">
 <li class="tile big c-lotsman" id="lotsman"><a href="https://lotsman.work/"><div class="art a-lotsman" aria-hidden="true"><p class="say">Где мы по новому сайту?</p><div class="w"><div class="chips"><span>Созвон, пн</span><span>Почта</span><span>Чат</span><span>Jira</span></div><p class="td"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Макеты готовы</span></p><p class="td"><span class="bx"></span><span><mark>Аня пришлёт тексты к пятнице</mark></span></p></div></div><div class="who"><img class="app-ic" src="assets/icons/lotsman.svg" width="44" height="44" alt=""><div><b>Lotsman</b><small>ИИ-помощник руководителя<span class="os"><i> · </i>Mac и Windows</span></small></div></div><h3>«Где мы по проекту?» Ответ уже собран</h3><p class="ds">Видит встречи, почту, чаты и Jira, которые вы подключили. Найдёт ответ, соберёт отчёт или письмо. Отправляете вы.</p><div class="foot"><span class="to">Сайт Lotsman<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span><span class="pay"><b>Бесплатно</b>, модель ИИ оплачивается отдельно</span></div></a></li>
@@ -347,7 +363,7 @@
 <li class="tile small half c-voicegrep" id="voicegrep"><a href="https://voicegrep.com/ru/"><div class="art a-voicegrep" aria-hidden="true"><p><small>Аня · понедельник, 10:14</small><mark>Пришлю тексты к пятнице</mark></p><div class="thin"><i style="--h:14%;--i:0"></i><i style="--h:53%;--i:1"></i><i style="--h:85%;--i:2"></i><i style="--h:95%;--i:3"></i><i style="--h:79%;--i:4"></i><i style="--h:44%;--i:5"></i><i style="--h:25%;--i:6"></i><i style="--h:57%;--i:7"></i><i style="--h:68%;--i:8"></i><i style="--h:59%;--i:9"></i><i style="--h:38%;--i:10"></i><i style="--h:19%;--i:11"></i><i style="--h:16%;--i:12"></i><i style="--h:18%;--i:13"></i><i style="--h:33%;--i:14"></i><i style="--h:44%;--i:15"></i><i style="--h:40%;--i:16"></i><i style="--h:18%;--i:17"></i><i style="--h:43%;--i:18"></i><i style="--h:76%;--i:19"></i><i style="--h:92%;--i:20"></i><i style="--h:83%;--i:21"></i><i style="--h:50%;--i:22"></i><i style="--h:20%;--i:23"></i><i style="--h:59%;--i:24"></i><i style="--h:79%;--i:25"></i><i style="--h:75%;--i:26"></i><i style="--h:53%;--i:27"></i><i style="--h:26%;--i:28"></i><i style="--h:20%;--i:29"></i><i style="--h:24%;--i:30"></i><i style="--h:15%;--i:31"></i><i style="--h:26%;--i:32"></i><i style="--h:30%;--i:33"></i><i style="--h:19%;--i:34"></i><i style="--h:33%;--i:35"></i><i style="--h:63%;--i:36"></i><i style="--h:83%;--i:37"></i><i style="--h:81%;--i:38"></i><i style="--h:55%;--i:39"></i><i style="--h:14%;--i:40"></i><i style="--h:57%;--i:41"></i><i style="--h:84%;--i:42"></i></div></div><div class="cap"><img class="app-ic" src="assets/icons/voicegrep.svg" width="40" height="40" alt=""><div><h3>Весь созвон текстом: кто и что сказал</h3><p class="what"><b>VoiceGrep</b> запись и расшифровка звонков</p><div class="foot"><span class="to">Сайт<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span><span class="pay">Бесплатно, ключ по запросу</span></div></div></div></a></li>
 </ul>
 </section>
-<section class="wide set flip">
+<section class="wide set flip" id="code">
 <h2>Код с ИИ</h2>
 <ul class="mosaic">
 <li class="tile big c-impagent" id="impagent"><a href="https://github.com/ilyabazhenov/imp-agent-next/releases"><div class="art a-impagent" aria-hidden="true"><p class="say">Проверь задачу PAY-218</p><div class="w"><div class="chips"><span>Jira</span><span>TestOps</span><span>База</span><span>Браузер</span></div><p><mark>Экспорт в CSV</mark> проверен, 3 сценария</p><p class="k-ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Кириллица читается</p><p class="k-no"><i>!</i>Сумма пустая: поле переименовали</p></div></div><div class="who"><img class="app-ic" src="assets/icons/impagent.svg" width="44" height="44" alt=""><div><b>ImpAgent Next</b><small>ИИ-помощник команды разработки<span class="os"><i> · </i>Mac, Windows (пробная)</span></small></div></div><h3>Дайте ссылку на задачу. Он найдёт, что сломано</h3><p class="ds">Изучит задачу из Jira, пройдёт сценарии в браузере и покажет итог. Прежде чем писать в Jira, спросит вас.</p><div class="foot"><span class="to">Страница на GitHub<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span><span class="pay"><b>Бесплатно</b>, модель ИИ оплачивается отдельно</span></div></a></li>
@@ -356,7 +372,7 @@
 <li class="tile long c-seatkey" id="seatkey"><a href="https://seatkey.dev/"><div class="art a-seatkey" aria-hidden="true"><ul><li>Obsidian</li><li>Raycast</li><li>Ваш скрипт</li></ul><svg class="lines" viewBox="0 0 80 120" preserveAspectRatio="none"><path d="M0 18C50 18 30 60 80 60M0 60H80M0 102C50 102 30 60 80 60"/></svg><svg class="kh" viewBox="0 0 200 300"><path d="M100 20a72 72 0 0 1 36 134l26 126H38l26-126a72 72 0 0 1 36-134Z"/></svg><svg class="lines one" viewBox="0 0 80 120" preserveAspectRatio="none"><path d="M0 60H80"/></svg><p class="sub"><small>Ваша подписка</small><b>Claude Code</b></p></div><div class="cap"><img class="app-ic" style="padding:1.8px" src="assets/icons/seatkey.webp" width="40" height="40" alt=""><div><h3>За ИИ не нужно платить дважды</h3><p class="what"><b>Seatkey</b> доступ к ИИ по вашей подписке</p><div class="foot"><span class="to">Сайт<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span><span class="pay">Ключ по запросу</span></div></div></div></a></li>
 </ul>
 </section>
-<section class="wide set">
+<section class="wide set" id="mac">
 <h2>Порядок в компьютере</h2>
 <ul class="mosaic">
 <li class="tile third half c-hopkey" id="hopkey"><a href="https://ilyabazhenov.github.io/Hopkey/"><div class="art a-hopkey" aria-hidden="true"><img src="assets/scenes/rabbit.webp" alt="" width="640" height="622" loading="lazy"><p><kbd>⌘</kbd><kbd>⌘</kbd></p></div><div class="cap"><img class="app-ic" style="padding:1.8px" src="assets/icons/hopkey.webp" width="40" height="40" alt=""><div><h3>Дважды ⌘, и нужное под рукой</h3><p class="what"><b>Hopkey</b> быстрые действия с клавиатуры</p><div class="foot"><span class="to">Сайт<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span><span class="pay">Бесплатно</span></div></div></div></a></li>

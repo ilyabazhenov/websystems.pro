@@ -103,6 +103,14 @@ test('внутренние ссылки, картинки и якоря суще
   for (const [, ref] of read('assets/site.css').matchAll(/url\(([^)"]+)\)/g)) assert.ok(existsSync(new URL(`assets/${ref}`, ROOT)), `site.css: нет ${ref}`);
 });
 
+test('на каждую тему есть ссылка, а кнопка отправки знает адрес своей страницы', () => {
+  for (const [lang, path] of [['ru', 'index.html'], ['en', 'en/index.html']]) {
+    for (const g of GROUPS) assert.ok(built[path].includes(`<a href="#${g.id}">`), `${path}: нет ссылки на #${g.id}`);
+    // без скрипта кнопка не сработает, поэтому в разметке она скрыта
+    assert.ok(built[path].includes(`<div class="send" data-url="${ADDRESS[lang]}"`) && /class="send"[^>]* hidden>/.test(built[path]), path);
+  }
+});
+
 test('прежние якоря остались', () => {
   for (const id of ['owawidget', 'voicegrep', 'impagent', 'walkship', 'hopkey', 'seatkey', 'copyhome', 'sash', 'routekeeper', 'ecosystem', 'contact']) {
     for (const path of ['index.html', 'en/index.html']) assert.ok(built[path].includes(` id="${id}"`), `${path}: нет #${id}`);
