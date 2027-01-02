@@ -25,7 +25,7 @@ export const APPS = {
     site: { ru: 'https://ilyabazhenov.github.io/mac-owa-widget/ru/', en: 'https://ilyabazhenov.github.io/mac-owa-widget/' },
   },
   kelvin: {
-    name: 'Kelvin', size: 'small half', icon: 'kelvin.webp', category: 'UtilitiesApplication', os: ['macOS'], free: true, ui: 'en',
+    name: 'Kelvin', size: 'small half', icon: 'kelvin.svg', category: 'UtilitiesApplication', os: ['macOS'], free: true, ui: 'en',
     what: { ru: 'Микрофон без шума', en: 'Noise-free microphone' },
     fix: { ru: 'Слышно вас, а не офис', en: 'They hear you, not the office' },
     text: {
