@@ -8,10 +8,9 @@
   body { display: grid; grid-template-columns: 760px 440px; background: #fdfdfc; color: #1b1c1e; }
   main { display: flex; flex-direction: column; justify-content: center; padding-left: 72px; }
   .brand { margin-bottom: 40px; gap: 14px; font-size: 28px; }
-  h1 { font-size: 76px; }
+  h1 { font-size: 72px; }
   ul { display: grid; gap: 12px; margin-top: 40px; font-weight: 500; font-size: 32px; line-height: 42px; letter-spacing: -.01em; }
   li { display: flex; align-items: center; gap: 18px; }
-  s { text-decoration: none; background: linear-gradient(#e08a00, #e08a00) no-repeat 0 58% / 100% 3px; color: #505259; }
   .lamp { display: grid; place-items: center; overflow: hidden; background: linear-gradient(#2c2e35, #121316); }
   .lamp i { position: relative; isolation: isolate; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 42% 34%, #ffe3a3, #f9a92e 42%, #d9700a 88%); }
   .lamp i::before { content: ''; position: absolute; z-index: -1; inset: -190px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 171, 46, .62), rgba(245, 154, 31, .22) 48%, transparent); }
@@ -20,9 +19,9 @@
 <script type="module">
 import { APPS } from '../src/apps.mjs';
 const lang = location.search === '?en' ? 'en' : 'ru';
-const rows = ['owawidget', 'kelvin', 'lotsman', 'sash'];
+const rows = ['kelvin', 'walkship', 'copyhome', 'routekeeper'];
 document.querySelector('main').innerHTML = `<p class="brand"><img src="../assets/favicon.svg" width="48" height="48" alt="">websystems.pro</p>
-<h1>${lang === 'ru' ? 'Вычеркните,<br>что мешает' : 'Cross out<br>what bugs you'}</h1>
-<ul>${rows.map((id, i) => `<li><img src="../assets/icons/${APPS[id].icon}" width="44" height="44" alt="">${i ? `<span>${APPS[id].pain[lang]}</span>` : `<s>${APPS[id].pain[lang]}</s>`}</li>`).join('')}</ul>`;
+<h1>${lang === 'ru' ? 'Пусть работе<br>ничего не мешает' : 'Let nothing get<br>in the way of work'}</h1>
+<ul>${rows.map((id) => `<li><img src="../assets/icons/${APPS[id].icon}" width="44" height="44" alt=""><span>${APPS[id].fix[lang]}</span></li>`).join('')}</ul>`;
 </script>
 </body></html>

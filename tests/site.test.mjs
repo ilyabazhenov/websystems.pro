@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { pages, ROOT } from '../src/build.mjs';
-import { APPS, CALL, GROUPS, ORDER } from '../src/apps.mjs';
-import { ADDRESS, counterTexts } from '../src/hub.mjs';
+import { APPS, GROUPS, ORDER, STORY } from '../src/apps.mjs';
+import { ADDRESS, address, systems } from '../src/hub.mjs';
 
 const read = (path) => readFileSync(new URL(path, ROOT), 'utf8');
 const built = pages();
@@ -26,6 +26,7 @@ test('у каждой строки есть оба языка', () => {
   };
   walk(APPS, 'APPS');
   walk(GROUPS, 'GROUPS');
+  walk(STORY, 'STORY');
   for (const path of HTML) assert.doesNotMatch(built[path], /undefined|\[object|NaN/, path);
 });
 
@@ -40,16 +41,48 @@ test('каждая программа стоит ровно в одной гру
     const a = APPS[id];
     assert.match(css, new RegExp(`\\.c-${id} \\{`), `${id}: нет цветов в site.css`);
     assert.ok(a.site || a.news, `${id}: некуда вести`);
-    for (const lang of ['ru', 'en']) assert.ok(a.pain[lang].length <= 36, `${id}.pain.${lang} не влезет в строку`);
+    assert.equal(a.size === 'big', Boolean(a.hero), `${id}: большой плитке нужен hero, остальным нет`);
   }
-  for (const id of CALL) assert.ok(APPS[id].call?.time, `${id}: нет времени в истории созвона`);
+  for (const { id } of STORY) assert.ok(APPS[id], `${id}: есть в истории созвона, но не в APPS`);
 });
 
-test('счётчик знает слова для любого числа помех', () => {
-  for (const lang of ['ru', 'en']) {
-    const { messages } = counterTexts(lang);
-    assert.equal(messages.length, ORDER.length + 1);
-    for (const m of messages) assert.doesNotMatch(m, /undefined/);
+test('плитки заполняют ряды без дыр', () => {
+  const cells = { big: 6, long: 6, third: 4, small: 3 };
+  for (const g of GROUPS) {
+    const sizes = g.apps.map((id) => APPS[id].size.split(' '));
+    for (const [size, half] of sizes) assert.ok(cells[size] && (!half || half === 'half'), `${g.id}: неизвестный size`);
+    // раскладываем, как браузер: по порядку, большая плитка занимает два ряда, с flip встаёт справа
+    const rows = [], full = (r) => (rows[r] ??= Array(12).fill(false));
+    const fits = (r, c, w, h) => c + w <= 12 && [...Array(h).keys()].every((i) => !full(r + i).slice(c, c + w).includes(true));
+    const put = (r, c, w, h) => { for (let i = 0; i < h; i++) full(r + i).fill(true, c, c + w); };
+    let at = 0;
+    for (const [size] of sizes) {
+      const w = cells[size], h = size === 'big' ? 2 : 1;
+      if (h === 2 && g.flip) { put(0, 6, 6, 2); continue; }
+      while (!fits(Math.floor(at / 12), at % 12, w, h)) at++;
+      put(Math.floor(at / 12), at % 12, w, h);
+    }
+    assert.ok(rows.flat().every(Boolean), `${g.id}: в ряду осталась дыра`);
+    // на телефоне половинки идут парами подряд
+    for (let i = 0; i < sizes.length; i++) if (sizes[i][1]) assert.ok(sizes[++i]?.[1], `${g.id}: у половинки нет пары`);
+  }
+});
+
+test('каждая плитка ведёт на сайт своей программы', () => {
+  for (const [lang, path] of [['ru', 'index.html'], ['en', 'en/index.html']]) {
+    for (const id of ORDER) assert.ok(built[path].includes(` id="${id}"><a href="${address(id, lang)}"`), `${path}: ${id}`);
+  }
+});
+
+test('подзаголовок называет программы для Windows', () => {
+  for (const [lang, path] of [['ru', 'index.html'], ['en', 'en/index.html']]) {
+    const line = systems(lang);
+    assert.ok(built[path].includes(line), path);
+    for (const id of ORDER) {
+      const a = APPS[id], windows = a.os.includes('Windows');
+      assert.ok(!(windows && a.winSoon), `${id}: версия для Windows уже вышла, уберите winSoon`);
+      assert.equal(line.includes(a.name.replace(/ /g, '\u00a0')), Boolean(windows || a.winSoon), `${path}: ${id}`);
+    }
   }
 });
 
@@ -66,7 +99,6 @@ test('внутренние ссылки, картинки и якоря суще
       assert.ok(existsSync(page), `${path}: нет ${ref}`);
       if (hash) assert.match(readFileSync(page, 'utf8'), new RegExp(` id="${hash}"`), `${path}: нет якоря ${ref}`);
     }
-    for (const [, id] of html.matchAll(/aria-controls="([^"]+)"/g)) assert.ok(ids.includes(id), `${path}: aria-controls ${id}`);
   }
   for (const [, ref] of read('assets/site.css').matchAll(/url\(([^)"]+)\)/g)) assert.ok(existsSync(new URL(`assets/${ref}`, ROOT)), `site.css: нет ${ref}`);
 });

@@ -22,11 +22,6 @@ const results = await Promise.all([...found.keys()].map(async (url) => {
     return [url, error.message];
   }
 }));
-// пробный выпуск для Windows привязан к метке: вышел новый, значит ссылка ведёт на старый
-const pinned = APPS.impagent.get.win.split('/').pop();
-const releases = await fetch('https://api.github.com/repos/ilyabazhenov/imp-agent-next/releases', { signal: AbortSignal.timeout(25_000) }).then((r) => (r.ok ? r.json() : null), () => null);
-const newest = releases?.find((r) => r.assets.some((a) => a.name.endsWith('.exe')))?.tag_name;
-if (newest !== pinned) results.push([APPS.impagent.get.win, newest ? `вышел новый выпуск ${newest}` : 'не удалось узнать последний выпуск']);
 const bad = results.filter(([, why]) => why);
 for (const [url, why] of bad) console.error(`✗ ${url}: ${why}`);
 console.log(`проверено ${results.length}, не открылось ${bad.length}`);
